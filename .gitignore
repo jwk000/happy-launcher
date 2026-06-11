@@ -1,0 +1,31 @@
+# Swift Package Manager
+.build/
+.swiftpm/
+
+# Xcode / macOS user state
+DerivedData/
+*.xcuserstate
+*.xcworkspace/xcuserdata/
+*.xcodeproj/xcuserdata/
+*.xcodeproj/project.xcworkspace/xcuserdata/
+
+# Packaged build artifacts
+dist/
+*.app
+*.dmg
+*.dmg.sha256
+
+# Generated icon intermediates
+Assets/AppIcon.iconset/
+
+# Local temporary files
+tmp/
+*.log
+
+# macOS metadata
+.DS_Store
+._*
+
+# Editor metadata
+.vscode/
+.idea/

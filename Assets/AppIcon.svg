@@ -1,0 +1,42 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="164" y1="112" x2="860" y2="912" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#24C6DC"/>
+      <stop offset="0.52" stop-color="#3B82F6"/>
+      <stop offset="1" stop-color="#1E3A8A"/>
+    </linearGradient>
+    <linearGradient id="terminal" x1="235" y1="283" x2="789" y2="755" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#162033"/>
+      <stop offset="1" stop-color="#07111F"/>
+    </linearGradient>
+    <linearGradient id="play" x1="551" y1="382" x2="731" y2="642" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFE082"/>
+      <stop offset="1" stop-color="#FFB300"/>
+    </linearGradient>
+    <filter id="shadow" x="101" y="91" width="822" height="856" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+      <feOffset dy="28"/>
+      <feGaussianBlur stdDeviation="34"/>
+      <feComposite in2="hardAlpha" operator="out"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.02 0 0 0 0 0.08 0 0 0 0 0.20 0 0 0 0.28 0"/>
+      <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_1_1"/>
+      <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_1_1" result="shape"/>
+    </filter>
+  </defs>
+
+  <rect x="104" y="84" width="816" height="856" rx="210" fill="url(#bg)"/>
+  <path d="M186 723C296 797 445 838 600 808C728 783 823 713 880 617V731C880 847 785 940 669 940H315C199 940 104 847 104 731V618C124 659 151 694 186 723Z" fill="#0F766E" fill-opacity="0.28"/>
+  <g filter="url(#shadow)">
+    <rect x="224" y="276" width="576" height="448" rx="58" fill="url(#terminal)"/>
+    <rect x="224" y="276" width="576" height="108" rx="58" fill="#24324A"/>
+    <path d="M224 334C224 302 250 276 282 276H742C774 276 800 302 800 334V384H224V334Z" fill="#27384F"/>
+    <circle cx="306" cy="330" r="18" fill="#FF5F57"/>
+    <circle cx="362" cy="330" r="18" fill="#FFBD2E"/>
+    <circle cx="418" cy="330" r="18" fill="#28C840"/>
+    <path d="M334 480L432 562L334 644" stroke="#E6F4FF" stroke-width="54" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M500 642H620" stroke="#78E3C7" stroke-width="54" stroke-linecap="round"/>
+    <path d="M574 412C555 401 532 415 532 437V651C532 674 558 688 577 675L743 568C760 557 760 532 743 521L574 412Z" fill="url(#play)"/>
+    <path d="M548 434V652C548 662 559 668 567 662L735 555C743 550 743 539 735 534L567 426C559 421 548 426 548 434Z" fill="#FFF3C4" fill-opacity="0.22"/>
+  </g>
+</svg>
