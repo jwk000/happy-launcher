@@ -16,6 +16,7 @@ mkdir -p "$MACOS_DIR" "$RESOURCES_DIR"
 
 cp "$BUILD_DIR/HappyLauncher" "$MACOS_DIR/HappyLauncher"
 cp "$ROOT_DIR/commands.json" "$MACOS_DIR/commands.json"
+cp "$ROOT_DIR/commands.json" "$RESOURCES_DIR/commands.json"
 if [[ -f "$ICON_FILE" ]]; then
     cp "$ICON_FILE" "$RESOURCES_DIR/HappyLauncher.icns"
 fi

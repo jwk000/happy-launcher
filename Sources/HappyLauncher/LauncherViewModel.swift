@@ -73,6 +73,23 @@ final class LauncherViewModel: ObservableObject {
         saveCommands(status: "已保存命令")
     }
 
+    func deleteSelectedCommand() {
+        guard let selectedCommand, let index = commands.firstIndex(where: { $0.id == selectedCommand.id }) else {
+            return
+        }
+
+        commands.remove(at: index)
+
+        if commands.isEmpty {
+            self.selectedCommand = nil
+        } else {
+            let nextIndex = min(index, commands.count - 1)
+            self.selectedCommand = commands[nextIndex]
+        }
+
+        saveCommands(status: "已删除命令")
+    }
+
     func runSelectedCommand() {
         guard let selectedCommand else {
             return

@@ -2,6 +2,7 @@ import SwiftUI
 
 struct LauncherView: View {
     @ObservedObject var viewModel: LauncherViewModel
+    @State private var isShowingDeleteConfirmation = false
 
     var body: some View {
         HStack(spacing: 0) {
@@ -62,15 +63,6 @@ struct LauncherView: View {
                     }
 
                     Spacer(minLength: 8)
-
-                    Button {
-                        viewModel.run(command: command)
-                    } label: {
-                        Image(systemName: "play.fill")
-                    }
-                    .buttonStyle(.borderless)
-                    .disabled(viewModel.isRunning)
-                    .help("运行")
                 }
                 .padding(.vertical, 5)
                 .tag(command)
@@ -127,6 +119,26 @@ struct LauncherView: View {
                     .foregroundStyle(viewModel.isRunning ? .orange : .secondary)
 
                 Spacer()
+
+                Button(role: .destructive) {
+                    isShowingDeleteConfirmation = true
+                } label: {
+                    Label("删除", systemImage: "trash")
+                }
+                .disabled(viewModel.selectedCommand == nil || viewModel.isRunning)
+                .confirmationDialog(
+                    "确认删除命令？",
+                    isPresented: $isShowingDeleteConfirmation,
+                    titleVisibility: .visible
+                ) {
+                    Button("删除", role: .destructive) {
+                        viewModel.deleteSelectedCommand()
+                    }
+
+                    Button("取消", role: .cancel) {}
+                } message: {
+                    Text("删除后会立即保存到配置文件。")
+                }
 
                 Button {
                     viewModel.saveSelectedCommand()

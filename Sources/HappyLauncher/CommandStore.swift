@@ -51,11 +51,9 @@ struct CommandStore {
         urls.append(currentDirectory.appendingPathComponent("commands.json"))
 
         if let executableURL = Bundle.main.executableURL {
-            urls.append(executableURL.deletingLastPathComponent().appendingPathComponent("commands.json"))
-        }
-
-        if let resourceURL = Bundle.module.url(forResource: "commands", withExtension: "json") {
-            urls.append(resourceURL)
+            let executableDirectory = executableURL.deletingLastPathComponent()
+            urls.append(executableDirectory.appendingPathComponent("commands.json"))
+            urls.append(executableDirectory.deletingLastPathComponent().appendingPathComponent("Resources/commands.json"))
         }
 
         var seen = Set<String>()

@@ -11,11 +11,6 @@ let package = Package(
         .executable(name: "HappyLauncher", targets: ["HappyLauncher"])
     ],
     targets: [
-        .executableTarget(
-            name: "HappyLauncher",
-            resources: [
-                .copy("commands.json")
-            ]
-        )
+        .executableTarget(name: "HappyLauncher")
     ]
 )
