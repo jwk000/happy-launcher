@@ -29,3 +29,20 @@ tmp/
 # Editor metadata
 .vscode/
 .idea/
+
+# Python relay caches
+__pycache__/
+
+# Local launcher data and relay credentials
+commands.json
+legacy-commands.json
+legacy-source.txt
+relay-connection.json
+workspace.sqlite*
+workspace-v*-backup.json
+HappyLauncher-workspace*.json
+HappyLauncher*.sqlite*
+*.hlbackup
+.local-unlock-v1
+relay.env
+relay/*.pem

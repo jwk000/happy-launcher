@@ -1,0 +1,36 @@
+[Unit]
+Description=HappyLauncher memory-only encrypted relay
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=happy-relay
+Group=happy-relay
+EnvironmentFile=/etc/happy-launcher-relay/relay.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/usr/bin/python3.11 /opt/happy-launcher-relay/server.py --host 0.0.0.0 --port 53320 --cert /etc/happy-launcher-relay/certificate.pem --key /etc/happy-launcher-relay/private-key.pem
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=
+LimitCORE=0
+LimitNOFILE=512
+MemoryMax=192M
+MemorySwapMax=0
+TasksMax=32
+UMask=0077
+StandardOutput=null
+StandardError=null
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,2 @@
+# Keep the bundled upstream Mermaid distribution byte-for-byte intact.
+Sources/HappyLauncher/Mermaid/mermaid.min.js -text -diff linguist-vendored

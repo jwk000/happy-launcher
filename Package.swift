@@ -11,6 +11,7 @@ let package = Package(
         .executable(name: "HappyLauncher", targets: ["HappyLauncher"])
     ],
     targets: [
-        .executableTarget(name: "HappyLauncher")
+        .executableTarget(name: "HappyLauncher", resources: [.copy("Mermaid"), .copy("InstallTranslation.sh")]),
+        .testTarget(name: "HappyLauncherTests", dependencies: ["HappyLauncher"])
     ]
 )

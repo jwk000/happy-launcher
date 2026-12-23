@@ -3,20 +3,14 @@ set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 APP_NAME="HappyLauncher"
-VERSION="${1:-1.0}"
+cd "$ROOT_DIR"
+APP_DIR="$("$ROOT_DIR/scripts/package_app.sh" "$@")"
+VERSION="$(plutil -extract CFBundleShortVersionString raw "$APP_DIR/Contents/Info.plist")"
 DIST_DIR="$ROOT_DIR/dist"
-APP_DIR="$DIST_DIR/$APP_NAME.app"
 DMG_ROOT="$DIST_DIR/dmg-root"
 RW_DMG="$DIST_DIR/$APP_NAME-$VERSION-rw.dmg"
 FINAL_DMG="$DIST_DIR/$APP_NAME-$VERSION.dmg"
 VOLUME_NAME="$APP_NAME $VERSION"
-
-cd "$ROOT_DIR"
-
-"$ROOT_DIR/scripts/package_app.sh"
-
-codesign --force --deep --sign - "$APP_DIR"
-codesign --verify --deep --strict --verbose=2 "$APP_DIR"
 
 rm -rf "$DMG_ROOT" "$RW_DMG" "$FINAL_DMG"
 mkdir -p "$DMG_ROOT"

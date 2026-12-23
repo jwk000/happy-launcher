@@ -1,0 +1,3147 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><title>
+    Happy Launcher · 随行｜交互概念
+  </title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    html {
+      background: #0b1525;
+      color: #f6f9ff;
+      color-scheme: dark;
+      font:
+        14px/1.5 -apple-system,
+        BlinkMacSystemFont,
+        "PingFang SC",
+        "Microsoft YaHei",
+        sans-serif;
+      --line: 1px solid #ffffff21;
+      --muted: #bdccdf;
+      --mint: #85edd3;
+      --panel: #162337;
+      --blue: #90ceff;
+    }
+    body,
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+    body {
+      min-height: 100vh;
+    }
+    button,
+    input,
+    textarea {
+      color: inherit;
+      font: inherit;
+      border: 0;
+      background: none;
+    }
+    button {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 0 11px;
+      min-height: 36px;
+      font-weight: 500;
+      transition:
+        background 0.16s,
+        transform 0.16s;
+      border-radius: 11px;
+      white-space: nowrap;
+    }
+    button:hover {
+      background: #ffffff17;
+    }
+    button:active {
+      transform: scale(0.97);
+    }
+    :focus-visible {
+      outline: 2px solid #63dcfc;
+      outline-offset: 2px;
+    }
+    input:focus,
+    textarea:focus {
+      outline: 0;
+    }
+    svg {
+      width: 18px;
+      height: 18px;
+      flex: none;
+    }
+    small,
+    .small {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    h2 {
+      font-size: 22px;
+    }
+    h3 {
+      font-size: 16px;
+      font-weight: 600;
+    }
+    b {
+      font-weight: 600;
+    }
+    i {
+      font-style: normal;
+    }
+    p {
+      line-height: 1.75;
+    }
+    .row,
+    nav,
+    .spread,
+    .center,
+    .tabs,
+    .head,
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .spread,
+    .head {
+      justify-content: space-between;
+    }
+    .center {
+      justify-content: center;
+    }
+    .wrap {
+      flex-wrap: wrap;
+    }
+    .grow {
+      flex: 1;
+      min-width: 0;
+    }
+    .col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .cut {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ico {
+      padding: 0;
+      width: 34px;
+      min-height: 34px;
+      flex-shrink: 0;
+    }
+    .pill,
+    .chip,
+    .primary,
+    .white {
+      border-radius: 30px;
+      font-size: 13px;
+      padding: 0 16px;
+    }
+    .pill,
+    .chip {
+      background: #ffffff10;
+      border: var(--line);
+    }
+    .pill:hover,
+    .chip:hover {
+      background: #ffffff25;
+    }
+    .primary {
+      background: var(--mint);
+      color: #0a2c2d;
+      font-weight: 650;
+    }
+    .primary:hover {
+      background: #b7f9e8;
+    }
+    .white {
+      background: #f6faff;
+      color: #172639;
+    }
+    .white:hover {
+      background: #cef6ff;
+    }
+    .muted {
+      color: var(--muted);
+    }
+    .mint {
+      color: var(--mint);
+    }
+    .blue {
+      color: var(--blue);
+    }
+    .warm {
+      color: #ffdc96;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      border-radius: 8px;
+      background: #ffffff12;
+      padding: 4px 9px;
+    }
+    .tag svg {
+      width: 14px;
+      height: 14px;
+    }
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 100%;
+      background: currentColor;
+    }
+    .mono {
+      font:
+        12px/1.7 "SF Mono",
+        Menlo,
+        monospace;
+    }
+    #sky {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+    nav {
+      height: 74px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      padding: 0 3.3%;
+      position: relative;
+      z-index: 2;
+    }
+    nav > .row:last-child {
+      justify-self: end;
+    }
+    .brand {
+      font-size: 17px;
+      font-weight: 650;
+      letter-spacing: -0.45px;
+    }
+    .tabs {
+      gap: 3px;
+      border: var(--line);
+      padding: 4px;
+      border-radius: 16px;
+      background: #101a2c82;
+      backdrop-filter: blur(20px);
+    }
+    .tabs button {
+      color: #c8d4e6;
+      font-size: 13px;
+      min-height: 33px;
+      padding: 0 17px;
+    }
+    .tabs button.sel,
+    .sel {
+      background: #ffffff25;
+      color: white;
+      box-shadow: inset 0 1px 1px #ffffff1a;
+    }
+    .tabs button svg {
+      width: 16px;
+    }
+    .guide {
+      font-size: 13px;
+      color: #d4deed;
+      padding: 0 6px;
+    }
+    main {
+      max-width: min(1080px, 82vw);
+      margin: clamp(24px, 6vh, 90px) auto 60px;
+      animation: arrive 0.27s ease-out;
+    }
+    .top {
+      display: grid;
+      grid-template-columns: 1fr 2fr 1fr;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 25px;
+    }
+    .clock {
+      font-size: 38px;
+      font-weight: 350;
+      line-height: 1;
+      letter-spacing: -1.5px;
+      font-variant-numeric: tabular-nums;
+    }
+    .date {
+      white-space: nowrap;
+      line-height: 1.45;
+      font-size: 12px;
+      color: #dce6f7;
+    }
+    .find {
+      background: #0b172973;
+      border: 1px solid #ffffff3b;
+      box-shadow:
+        0 4px 25px #0001,
+        inset 0 1px 0 #fff1;
+      backdrop-filter: blur(22px);
+      height: 52px;
+      border-radius: 17px;
+      padding: 0 12px 0 18px;
+      cursor: text;
+    }
+    .find:focus-within {
+      border-color: #a9f8ff;
+    }
+    .find input {
+      width: 100%;
+      height: 100%;
+      font-size: 15px;
+    }
+    .find input::placeholder {
+      color: #d3dfef;
+    }
+    kbd {
+      font:
+        12px -apple-system,
+        BlinkMacSystemFont,
+        sans-serif;
+      color: #ccd8e9;
+      border: var(--line);
+      padding: 3px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .scene {
+      justify-self: end;
+    }
+    .scene button {
+      padding: 0 14px;
+    }
+    .searchbox {
+      position: relative;
+      z-index: 4;
+    }
+    .popover {
+      background: #152237fa;
+      position: absolute;
+      top: 60px;
+      left: 0;
+      right: 0;
+      padding: 9px;
+      border-radius: 18px;
+      border: var(--line);
+      box-shadow: 0 16px 44px #030e22aa;
+    }
+    .result {
+      display: flex;
+      width: 100%;
+      justify-content: flex-start;
+      gap: 13px;
+      min-height: 46px;
+      text-align: left;
+    }
+    .result.active {
+      background: #85edd31c;
+    }
+    .result small {
+      margin-left: auto;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 17px;
+    }
+    .glass,
+    article,
+    .float,
+    .tray {
+      background: linear-gradient(120deg, #283b53b8, #132035c9);
+      border: 1px solid #e0f4ff26;
+      box-shadow:
+        inset 0 1px #ffffff0c,
+        0 8px 35px #020b1a24;
+      backdrop-filter: blur(32px) saturate(130%);
+      border-radius: 23px;
+    }
+    article {
+      min-width: 0;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 18px 21px 22px;
+      gap: 15px;
+      overflow: hidden;
+      min-height: 175px;
+    }
+    article > .head {
+      min-height: 30px;
+    }
+    article .head > .ico {
+      margin: -4px -6px -4px 0;
+      color: #ccdbec;
+    }
+    article .head > .ico svg {
+      width: 16px;
+    }
+    .hero {
+      grid-column: span 2;
+      padding: 28px 30px;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 0;
+      min-height: clamp(236px, 29vh, 302px);
+      isolation: isolate;
+    }
+    .hero canvas {
+      position: absolute;
+      z-index: -2;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .hero:before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(90deg, #081b32ee, #0e253989 43%, transparent 76%);
+    }
+    .hero h1 {
+      font-size: clamp(26px, 2.4vw, 38px);
+      letter-spacing: 0.015em;
+      margin: 13px 0 5px;
+      line-height: 1.35;
+    }
+    .hero p {
+      color: #dfecf8;
+      font-size: 14px;
+    }
+    .hero .controls {
+      margin-top: 26px;
+    }
+    .hero .pill {
+      background: #10203988;
+      backdrop-filter: blur(10px);
+    }
+    .hero .pill:hover {
+      background: #233e54;
+    }
+    .hero .primary,
+    .hero .pill {
+      min-height: 39px;
+    }
+    .hero .tag {
+      background: #123447a6;
+      color: #abf3e8;
+      border: 1px solid #8bd5e839;
+      border-radius: 30px;
+      letter-spacing: 1px;
+    }
+    .note {
+      background: linear-gradient(120deg, #fff4ca, #fee5a9);
+      color: #443222;
+      gap: 10px;
+      box-shadow:
+        0 8px 32px #11223a2b,
+        inset 0 1px #fff9;
+    }
+    .note:after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, #d2972d14, #fff6cc 49%, #d5973a70 51%, #dc963110);
+      border-top-left-radius: 11px;
+    }
+    .note > .head > .ico,
+    .note small,
+    .note .muted {
+      color: #715726;
+    }
+    .note button:hover {
+      background: #88561914;
+    }
+    .note textarea {
+      flex: 1;
+      background: repeating-linear-gradient(transparent 0 28px, #c194491f 28px 29px);
+      resize: none;
+      line-height: 29px;
+      padding: 0;
+      width: 100%;
+      min-height: 85px;
+      font-size: 15px;
+    }
+    .note textarea:focus {
+      background-color: #fff3;
+    }
+    .note .pill {
+      min-height: 30px;
+      font-size: 12px;
+      border: 1px solid #84542036;
+      padding: 0 11px;
+    }
+    .note .pill svg {
+      width: 15px;
+    }
+    .quick {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      margin: 0 -9px;
+      gap: 3px;
+      align-items: center;
+    }
+    .quick button {
+      min-width: 0;
+      flex-direction: column;
+      padding: 6px 0;
+      font-size: 12px;
+      color: #ecf4ff;
+      gap: 9px;
+    }
+    .tile {
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      width: 45px;
+      height: 45px;
+      box-shadow:
+        inset 0 1px 2px #fff6,
+        0 3px 10px #0d172834;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .tile svg {
+      width: 24px;
+      height: 24px;
+    }
+    .progress {
+      height: 5px;
+      background: #e6faff25;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .progress i {
+      height: 100%;
+      background: linear-gradient(90deg, #55b9f6, #74efd1);
+      border-radius: 10px;
+      display: block;
+      transition: width 0.3s;
+    }
+    .device .row svg {
+      color: #92d2ff;
+    }
+    .device .ico,
+    .music .ico.mainbtn {
+      border-radius: 50%;
+      background: #ffffff16;
+    }
+    .device .ico:hover,
+    .music .ico.mainbtn:hover {
+      background: #fff3;
+    }
+    .music {
+      background: linear-gradient(130deg, #54435ad4, #1e263feb);
+    }
+    .cover {
+      width: 78px;
+      aspect-ratio: 1;
+      border-radius: 13px;
+      box-shadow: 0 3px 10px #12152b66;
+      flex: none;
+    }
+    .player {
+      gap: 18px;
+    }
+    .player h3 {
+      font-size: 17px;
+      letter-spacing: 1px;
+    }
+    .player .controls {
+      gap: 7px;
+      margin: 6px 0 -3px -6px;
+    }
+    .tray {
+      margin-top: 17px;
+      padding: 14px 20px;
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      border-radius: 19px;
+      background: #14243ab5;
+    }
+    .chip {
+      font-size: 13px;
+      min-height: 32px;
+      border-radius: 9px;
+      padding: 0 11px;
+      gap: 7px;
+    }
+    .chip svg {
+      color: #88c9f8;
+      width: 16px;
+    }
+    .tray .plus {
+      border: 1px dashed #ffffff45;
+      border-radius: 10px;
+    }
+    .tray .line {
+      width: 1px;
+      height: 20px;
+      background: #ffffff2b;
+    }
+    .tray .go {
+      color: var(--mint);
+    }
+    .tray .go svg {
+      width: 16px;
+    }
+    .hint {
+      text-align: center;
+      color: #c3d5e7;
+      font-size: 12px;
+      margin: 22px auto;
+    }
+    .hint span {
+      margin: 0 10px;
+    }
+    @keyframes arrive {
+      from {
+        transform: translateY(7px);
+        opacity: 0;
+      }
+    }
+    @keyframes blink {
+      0%,
+      94%,
+      100% {
+        transform: scaleY(1);
+      }
+      97% {
+        transform: scaleY(0.12);
+      }
+    }
+    @keyframes pulse {
+      to {
+        transform: scaleY(0.4);
+      }
+    }
+    .pet {
+      width: 1em;
+      height: 1em;
+      border-radius: 50%;
+      position: relative;
+      display: inline-block;
+      background:
+        radial-gradient(ellipse at 28% 14%, #fffdeb 1%, transparent 24%),
+        radial-gradient(circle at 45% 29%, #fff694, #ffce49 53%, #fa8534 78%, #dc6530);
+      box-shadow:
+        inset 0 -0.035em 0.06em #ffe787,
+        0 0.07em 0.27em #ffaf402e;
+      flex: none;
+    }
+    .pet:before,
+    .pet:after {
+      content: "";
+      position: absolute;
+      top: 48%;
+      height: 18%;
+      width: 9%;
+      border-radius: 100%;
+      background: #3d2418;
+      animation: blink 5s infinite;
+    }
+    .pet:before {
+      left: 28%;
+    }
+    .pet:after {
+      right: 28%;
+    }
+    .pet i {
+      position: absolute;
+      left: 42%;
+      top: 59%;
+      width: 16%;
+      height: 12%;
+      border-bottom: 0.044em solid #4a2a17;
+      border-radius: 0 0 100% 100%;
+    }
+    .pet b {
+      position: absolute;
+      top: 65%;
+      left: 14%;
+      width: 14%;
+      height: 9%;
+      background: #ff8458;
+      filter: blur(0.02em);
+      border-radius: 50%;
+      box-shadow: 0.58em 0 #ff8458;
+    }
+    .pet em {
+      position: absolute;
+      width: 111%;
+      left: -5.5%;
+      height: 60%;
+      top: 2%;
+      border: 0.066em solid #17243e;
+      border-bottom: 0;
+      border-radius: 1em 1em 0 0;
+      box-shadow: 0 -2px 0 #9caacb;
+    }
+    .pet em:before,
+    .pet em:after {
+      content: "";
+      position: absolute;
+      top: 72%;
+      width: 0.19em;
+      height: 0.34em;
+      border-radius: 0.11em;
+      background: linear-gradient(90deg, #354766, #13203b);
+      box-shadow:
+        inset 0 1px 1px #cde,
+        0 0.02em 0.04em #8e412e80;
+    }
+    .pet em:before {
+      left: -0.13em;
+    }
+    .pet em:after {
+      right: -0.13em;
+    }
+    .orb {
+      position: fixed;
+      right: 2.2vw;
+      top: 46%;
+      z-index: 25;
+      display: grid;
+      justify-items: center;
+      user-select: none;
+      touch-action: none;
+    }
+    .ball {
+      width: 74px;
+      height: 74px;
+      padding: 0;
+      border-radius: 100%;
+      cursor: grab;
+      background: conic-gradient(var(--ring) var(--pct), #deedff26 0);
+      box-shadow: 0 5px 24px #05101c66;
+      position: relative;
+      isolation: isolate;
+    }
+    .ball:hover {
+      background: conic-gradient(var(--ring) var(--pct), #deedff66 0);
+      transform: translateY(-2px);
+    }
+    .ball:before {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border-radius: 100%;
+      background: #142338;
+      z-index: -1;
+    }
+    .badge {
+      position: absolute;
+      right: -2px;
+      bottom: -2px;
+      display: grid;
+      place-items: center;
+      width: 25px;
+      height: 25px;
+      border-radius: 100%;
+      background: var(--ring);
+      color: #122233;
+      box-shadow: 0 1px 5px #162238aa;
+    }
+    .badge svg {
+      width: 15px;
+    }
+    .petlabel {
+      font-size: 11px;
+      background: #0c1b30c9;
+      border-radius: 16px;
+      padding: 3px 9px;
+      margin-top: 7px;
+      color: white;
+    }
+    .radial {
+      position: absolute;
+      top: 37px;
+      left: 50%;
+      width: 0;
+      height: 0;
+    }
+    .sat {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 5px;
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      font-size: 10px;
+      background: #15253bf7;
+      border: 1px solid #ffffff47;
+      box-shadow: 0 3px 12px #06132477;
+      animation: arrive 0.22s ease-out;
+    }
+    .sat:hover,
+    .sat.on {
+      background: #b5f5eb;
+      color: #0e2440;
+    }
+    .sat svg {
+      width: 19px;
+    }
+    .flap {
+      position: absolute;
+      right: calc(100% + 36px);
+      top: -56px;
+      background: #101d32f7;
+      box-shadow: 0 15px 65px #02102080;
+      border: var(--line);
+      border-radius: 22px;
+      padding: 13px;
+      width: 298px;
+      animation: arrive 0.22s ease-out;
+    }
+    .flap .spread {
+      gap: 4px;
+    }
+    .flap button {
+      font-size: 12px;
+      padding: 0 9px;
+    }
+    .flap .quick {
+      grid-template-columns: repeat(5, 1fr);
+      margin: 0;
+    }
+    .flap .quick svg {
+      width: 19px;
+    }
+    .flap hr {
+      border: none;
+      border-top: var(--line);
+      margin: 10px 0;
+    }
+    .flap .quick button.sel {
+      color: var(--mint);
+    }
+    .flap.atleft {
+      right: auto;
+      left: calc(100% + 36px);
+    }
+    .flap .down {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+    }
+    .app {
+      background: #101d2eee;
+      border: var(--line);
+      box-shadow: 0 20px 80px #03112466;
+      border-radius: 23px;
+      display: grid;
+      grid-template-columns: 215px 1fr;
+      min-height: 565px;
+      overflow: hidden;
+    }
+    .side {
+      background: #1e2d40aa;
+      border-right: var(--line);
+      padding: 24px 16px;
+    }
+    .side button {
+      justify-content: flex-start;
+      width: 100%;
+      margin: 2px 0;
+      color: #d5dff0;
+      gap: 12px;
+      min-height: 40px;
+    }
+    .side .sel {
+      background: #75dac51c;
+      color: #96f1de;
+    }
+    .body {
+      padding: 32px;
+      min-width: 0;
+    }
+    .body h1 {
+      font-size: 25px;
+    }
+    .block {
+      border-radius: 16px;
+      border: var(--line);
+      padding: 18px 20px;
+      background: #ffffff06;
+    }
+    .body textarea,
+    .float textarea {
+      width: 100%;
+      resize: vertical;
+      line-height: 1.9;
+      min-height: 140px;
+      background: #0e1a2b7a;
+      padding: 13px;
+      border-radius: 13px;
+      border: var(--line);
+    }
+    .body textarea:focus,
+    .float textarea:focus {
+      border-color: #a1f4e8;
+    }
+    .step {
+      padding: 16px 0;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .step + .step {
+      border-top: var(--line);
+    }
+    .step .tile {
+      background: #78abfa1c;
+      color: #97ccff;
+      box-shadow: none;
+      width: 39px;
+      height: 39px;
+    }
+    .step svg {
+      width: 20px;
+    }
+    .desk {
+      height: calc(100vh - 150px);
+      position: relative;
+    }
+    .mock {
+      position: absolute;
+      top: 8%;
+      left: 3%;
+      width: 76%;
+      min-height: 440px;
+      border-radius: 19px;
+      overflow: hidden;
+      background: #142033f7;
+      border: var(--line);
+      box-shadow: 0 25px 70px #04142d66;
+    }
+    .mock .bar {
+      height: 46px;
+      background: #243145;
+      display: flex;
+      align-items: center;
+      padding: 0 18px;
+      gap: 7px;
+    }
+    .sema {
+      height: 10px;
+      width: 10px;
+      border-radius: 50%;
+      background: #fe746b;
+      box-shadow:
+        17px 0 #ffc45a,
+        34px 0 #70da81;
+      margin-right: 50px;
+    }
+    .mock pre {
+      font:
+        14px/2.15 Menlo,
+        monospace;
+      margin: 25px 30px;
+      color: #c0d4ea;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .mock pre i {
+      color: #ffbc8b;
+    }
+    .mock pre b {
+      color: #78e0c5;
+    }
+    .float {
+      width: 327px;
+      position: fixed;
+      z-index: 11;
+      right: 16%;
+      top: 23%;
+      padding: 14px 18px 18px;
+      background: #16243bf5;
+      box-shadow: 0 14px 50px #030d1e73;
+      min-height: 100px;
+      border-radius: 20px;
+    }
+    .float > .head {
+      margin-bottom: 12px;
+      cursor: move;
+      touch-action: none;
+      user-select: none;
+    }
+    .float .head button {
+      min-height: 28px;
+      width: 28px;
+    }
+    .float .head svg {
+      width: 16px;
+    }
+    .float.note2 {
+      background: #fff1c9;
+      color: #493420;
+    }
+    .note2 textarea {
+      color: #473521;
+      background: none;
+      min-height: 147px;
+      border-color: #b18d443b;
+      resize: none;
+    }
+    .note2 button:hover {
+      background: #0001;
+    }
+    .note2 small {
+      color: #725622;
+    }
+    .wave {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      height: 45px;
+      justify-content: center;
+    }
+    .wave i {
+      width: 3px;
+      background: var(--mint);
+      border-radius: 3px;
+      animation: pulse 0.6s infinite alternate;
+    }
+    .desktools {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 7px;
+      gap: 1px;
+      background: #12233aee;
+      display: flex;
+      z-index: 3;
+    }
+    .desktools button {
+      font-size: 13px;
+    }
+    .desktools .sel {
+      color: var(--mint);
+    }
+    #toast {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 13px;
+      z-index: 55;
+      background: #e0fff4;
+      color: #10283b;
+      border-radius: 15px;
+      padding: 12px 21px;
+      text-align: center;
+      box-shadow: 0 10px 33px #0003;
+      pointer-events: none;
+      width: max-content;
+      max-width: 90%;
+    }
+    #toast:empty {
+      display: none;
+    }
+    dialog {
+      color: inherit;
+      width: min(520px, 94vw);
+      background: #162438;
+      border: var(--line);
+      padding: 24px;
+      border-radius: 24px;
+      box-shadow: 0 18px 80px #0006;
+    }
+    dialog::backdrop {
+      background: #04112177;
+      backdrop-filter: blur(8px);
+    }
+    dialog > .head {
+      margin-bottom: 15px;
+    }
+    dialog p {
+      color: #cfdaea;
+    }
+    dialog .result {
+      min-height: 52px;
+    }
+    dialog .block {
+      padding: 14px;
+    }
+    .record {
+      background: #f89086;
+      color: #251514;
+    }
+    .record:hover {
+      background: #ffb2ab;
+    }
+    @media (max-width: 1160px) {
+      main {
+        max-width: 85vw;
+        margin-left: 4.5vw;
+      }
+      .top {
+        grid-template-columns: auto 1fr auto;
+      }
+      .grid {
+        gap: 12px;
+      }
+      article {
+        padding: 15px;
+        gap: 10px;
+      }
+      .hero {
+        padding: 22px;
+      }
+      .hero .controls {
+        gap: 6px;
+      }
+      .cover {
+        width: 62px;
+      }
+      .player {
+        gap: 12px;
+      }
+      .tile {
+        width: 38px;
+        height: 38px;
+      }
+      .tray {
+        gap: 8px;
+        padding: 12px;
+      }
+      .tray .line {
+        display: none;
+      }
+      .orb {
+        right: 1.4vw;
+      }
+      .body {
+        padding: 22px;
+      }
+      .app {
+        grid-template-columns: 185px 1fr;
+      }
+    }
+    @media (max-width: 940px) {
+      main {
+        max-width: 89%;
+        margin: 20px 0 40px 3%;
+      }
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .hero {
+        min-height: 210px;
+      }
+      .note {
+        grid-row: span 2;
+      }
+      .tray {
+        flex-wrap: wrap;
+      }
+      .brand span:last-child,
+      .guide span,
+      .date,
+      .desktopOnly {
+        display: none;
+      }
+      .clock {
+        font-size: 30px;
+      }
+      .top {
+        gap: 8px;
+      }
+      .scene button {
+        padding: 0 9px;
+      }
+      .tabs:not(.scene) button {
+        padding: 0 12px;
+      }
+      .app {
+        display: block;
+      }
+      .side {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        padding: 12px;
+      }
+      .side button {
+        width: auto;
+      }
+      .side small {
+        display: none;
+      }
+      .orb {
+        right: 5px;
+      }
+      .ball {
+        width: 62px;
+        height: 62px;
+      }
+      .mock {
+        width: 95%;
+      }
+      .float {
+        right: 19%;
+      }
+      .desktools {
+        flex-wrap: wrap;
+        justify-content: center;
+        width: max-content;
+        max-width: 98%;
+      }
+      .desktools button {
+        padding: 0 8px;
+      }
+      .hint {
+        display: none;
+      }
+    }
+    @media (max-width: 700px) {
+      nav {
+        height: auto;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        padding: 12px;
+        gap: 7px;
+      }
+      nav .tabs {
+        order: 3;
+        width: 100%;
+        justify-content: space-evenly;
+      }
+      nav .tabs button {
+        flex: 1;
+        padding: 0 5px !important;
+        font-size: 12px;
+        gap: 4px;
+      }
+      .brand span:last-child,
+      .guide span,
+      .date {
+        display: inline;
+      }
+      .top {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        margin-bottom: 13px;
+      }
+      .searchbox {
+        width: 100%;
+        order: 3;
+      }
+      .find {
+        height: 46px;
+      }
+      .grid {
+        display: flex;
+        flex-direction: column;
+      }
+      .grid article {
+        min-height: 155px;
+      }
+      .grid .hero {
+        min-height: 220px;
+        padding: 17px;
+      }
+      .hero:before {
+        background: linear-gradient(90deg, #081b32ef, #0e25396b 73%, transparent);
+      }
+      .hero p {
+        font-size: 12px;
+        max-width: 66%;
+      }
+      .hero .controls {
+        flex-wrap: wrap;
+        margin-top: 18px;
+      }
+      .hero h1 {
+        font-size: 25px;
+      }
+      .hero button {
+        padding: 0 11px;
+      }
+      .note textarea {
+        min-height: 115px;
+      }
+      .tray {
+        padding: 14px;
+        gap: 6px;
+      }
+      .tray .grow {
+        flex-basis: 100%;
+        flex-wrap: wrap;
+      }
+      .tray .go {
+        margin-left: auto;
+      }
+      .clock {
+        font-size: 32px;
+      }
+      .orb {
+        top: 75%;
+        right: 7px;
+      }
+      .ball {
+        width: 56px;
+        height: 56px;
+      }
+      .orb {
+        top: 80%;
+      }
+      .petlabel {
+        display: none;
+      }
+      .flap,
+      .flap.atleft {
+        position: fixed;
+        left: 50%;
+        transform: translateX(-50%);
+        top: auto;
+        bottom: 18px;
+        animation: none;
+        max-width: 97vw;
+      }
+      main {
+        max-width: 94%;
+        margin: 10px auto 68px;
+      }
+      .desk {
+        height: calc(100dvh - 154px);
+        min-height: 493px;
+      }
+      .mock {
+        top: 3%;
+        min-height: 340px;
+      }
+      .mock pre {
+        font-size: 12px;
+        margin: 18px;
+      }
+      .float {
+        top: 28%;
+        right: 9%;
+        max-width: 88vw;
+      }
+      .body {
+        padding: 14px;
+      }
+      .body .spread,
+      .body .controls {
+        flex-wrap: wrap;
+      }
+      .side button {
+        padding: 0 8px;
+        gap: 6px;
+        font-size: 12px;
+        min-height: 35px;
+      }
+      .block {
+        padding: 12px;
+      }
+      .step {
+        gap: 8px;
+      }
+      .step small {
+        overflow-wrap: anywhere;
+      }
+      .body h1 {
+        font-size: 20px;
+      }
+      .body .step .tile {
+        display: none;
+      }
+      .desktools {
+        gap: 0;
+      }
+      .desktools button {
+        gap: 4px;
+        font-size: 12px;
+      }
+      #toast {
+        bottom: 12px;
+      }
+      .chip {
+        max-width: 100%;
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+      button {
+        min-height: 40px;
+      }
+      .find input,
+      textarea {
+        font-size: 16px !important;
+      }
+      .hero .tag {
+        font-size: 11px;
+      }
+      .hero h1 {
+        text-shadow: 0 2px 5px #132739;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+  <body>
+    <svg style="display: none" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="LayoutGrid" viewBox="0 0 24 24">
+        <rect width="7" height="7" x="3" y="3" rx="1" />
+        <rect width="7" height="7" x="14" y="3" rx="1" />
+        <rect width="7" height="7" x="14" y="14" rx="1" />
+        <rect width="7" height="7" x="3" y="14" rx="1" />
+      </symbol>
+      <symbol id="PanelsTopLeft" viewBox="0 0 24 24">
+        <rect width="18" height="18" x="3" y="3" rx="2" />
+        <path d="M3 9h18" />
+        <path d="M9 21V9" />
+      </symbol>
+      <symbol id="PictureInPicture2" viewBox="0 0 24 24">
+        <path d="M21 9V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10c0 1.1.9 2 2 2h4" />
+        <rect width="10" height="7" x="12" y="13" rx="2" />
+      </symbol>
+      <symbol id="Search" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="8" />
+        <path d="m21 21-4.3-4.3" />
+      </symbol>
+      <symbol id="X" viewBox="0 0 24 24">
+        <path d="M18 6 6 18" />
+        <path d="m6 6 12 12" />
+      </symbol>
+      <symbol id="Mic" viewBox="0 0 24 24">
+        <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+        <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+        <line x1="12" x2="12" y1="19" y2="22" />
+      </symbol>
+      <symbol id="Music2" viewBox="0 0 24 24">
+        <circle cx="8" cy="18" r="4" />
+        <path d="M12 18V2l7 4" />
+      </symbol>
+      <symbol id="ArrowUpRight" viewBox="0 0 24 24">
+        <path d="M7 7h10v10" />
+        <path d="M7 17 17 7" />
+      </symbol>
+      <symbol id="ArrowRight" viewBox="0 0 24 24">
+        <path d="M5 12h14" />
+        <path d="m12 5 7 7-7 7" />
+      </symbol>
+      <symbol id="Play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3" /></symbol>
+      <symbol id="Pause" viewBox="0 0 24 24">
+        <rect x="14" y="4" width="4" height="16" rx="1" />
+        <rect x="6" y="4" width="4" height="16" rx="1" />
+      </symbol>
+      <symbol id="SkipBack" viewBox="0 0 24 24">
+        <polygon points="19 20 9 12 19 4 19 20" />
+        <line x1="5" x2="5" y1="19" y2="5" />
+      </symbol>
+      <symbol id="SkipForward" viewBox="0 0 24 24">
+        <polygon points="5 4 15 12 5 20 5 4" />
+        <line x1="19" x2="19" y1="5" y2="19" />
+      </symbol>
+      <symbol id="Plus" viewBox="0 0 24 24">
+        <path d="M5 12h14" />
+        <path d="M12 5v14" />
+      </symbol>
+      <symbol id="Laptop" viewBox="0 0 24 24">
+        <path
+          d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"
+        />
+      </symbol>
+      <symbol id="Monitor" viewBox="0 0 24 24">
+        <rect width="20" height="14" x="2" y="3" rx="2" />
+        <line x1="8" x2="16" y1="21" y2="21" />
+        <line x1="12" x2="12" y1="17" y2="21" />
+      </symbol>
+      <symbol id="Folder" viewBox="0 0 24 24">
+        <path
+          d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"
+        />
+      </symbol>
+      <symbol id="FolderOpen" viewBox="0 0 24 24">
+        <path
+          d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"
+        />
+      </symbol>
+      <symbol id="Files" viewBox="0 0 24 24">
+        <path d="M20 7h-3a2 2 0 0 1-2-2V2" />
+        <path d="M9 18a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h7l4 4v10a2 2 0 0 1-2 2Z" />
+        <path d="M3 7.6v12.8A1.6 1.6 0 0 0 4.6 22h9.8" />
+      </symbol>
+      <symbol id="Columns2" viewBox="0 0 24 24">
+        <rect width="18" height="18" x="3" y="3" rx="2" />
+        <path d="M12 3v18" />
+      </symbol>
+      <symbol id="FileText" viewBox="0 0 24 24">
+        <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+        <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+        <path d="M10 9H8" />
+        <path d="M16 13H8" />
+        <path d="M16 17H8" />
+      </symbol>
+      <symbol id="ClipboardList" viewBox="0 0 24 24">
+        <rect width="8" height="4" x="8" y="2" rx="1" ry="1" />
+        <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+        <path d="M12 11h4" />
+        <path d="M12 16h4" />
+        <path d="M8 11h.01" />
+        <path d="M8 16h.01" />
+      </symbol>
+      <symbol id="Terminal" viewBox="0 0 24 24">
+        <polyline points="4 17 10 11 4 5" />
+        <line x1="12" x2="20" y1="19" y2="19" />
+      </symbol>
+      <symbol id="SquareTerminal" viewBox="0 0 24 24">
+        <path d="m7 11 2-2-2-2" />
+        <path d="M11 13h4" />
+        <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
+      </symbol>
+      <symbol id="Send" viewBox="0 0 24 24">
+        <path
+          d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"
+        />
+        <path d="m21.854 2.147-10.94 10.939" />
+      </symbol>
+      <symbol id="GitBranch" viewBox="0 0 24 24">
+        <line x1="6" x2="6" y1="3" y2="15" />
+        <circle cx="18" cy="6" r="3" />
+        <circle cx="6" cy="18" r="3" />
+        <path d="M18 9a9 9 0 0 1-9 9" />
+      </symbol>
+      <symbol id="RefreshCw" viewBox="0 0 24 24">
+        <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
+        <path d="M21 3v5h-5" />
+        <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
+        <path d="M8 16H3v5" />
+      </symbol>
+      <symbol id="Timer" viewBox="0 0 24 24">
+        <line x1="10" x2="14" y1="2" y2="2" />
+        <line x1="12" x2="15" y1="14" y2="11" />
+        <circle cx="12" cy="14" r="8" />
+      </symbol>
+      <symbol id="StickyNote" viewBox="0 0 24 24">
+        <path d="M16 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8Z" />
+        <path d="M15 3v4a2 2 0 0 0 2 2h4" />
+      </symbol>
+      <symbol id="Pin" viewBox="0 0 24 24">
+        <path d="M12 17v5" />
+        <path
+          d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"
+        />
+      </symbol>
+      <symbol id="ChevronsRight" viewBox="0 0 24 24">
+        <path d="m6 17 5-5-5-5" />
+        <path d="m13 17 5-5-5-5" />
+      </symbol>
+      <symbol id="Check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+      <symbol id="CheckCheck" viewBox="0 0 24 24">
+        <path d="M18 6 7 17l-5-5" />
+        <path d="m22 10-7.5 7.5L13 16" />
+      </symbol>
+      <symbol id="ChevronDown" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+      <symbol id="ChevronRight" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol>
+      <symbol id="Command" viewBox="0 0 24 24">
+        <path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3" />
+      </symbol>
+      <symbol id="Settings2" viewBox="0 0 24 24">
+        <path d="M20 7h-9" />
+        <path d="M14 17H5" />
+        <circle cx="17" cy="17" r="3" />
+        <circle cx="7" cy="7" r="3" />
+      </symbol>
+      <symbol id="CircleHelp" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+        <path d="M12 17h.01" />
+      </symbol>
+      <symbol id="ArrowLeft" viewBox="0 0 24 24">
+        <path d="m12 19-7-7 7-7" />
+        <path d="M19 12H5" />
+      </symbol>
+      <symbol id="Maximize2" viewBox="0 0 24 24">
+        <polyline points="15 3 21 3 21 9" />
+        <polyline points="9 21 3 21 3 15" />
+        <line x1="21" x2="14" y1="3" y2="10" />
+        <line x1="3" x2="10" y1="21" y2="14" />
+      </symbol>
+      <symbol id="Minimize2" viewBox="0 0 24 24">
+        <polyline points="4 14 10 14 10 20" />
+        <polyline points="20 10 14 10 14 4" />
+        <line x1="14" x2="21" y1="10" y2="3" />
+        <line x1="3" x2="10" y1="21" y2="14" />
+      </symbol>
+      <symbol id="PanelRightOpen" viewBox="0 0 24 24">
+        <rect width="18" height="18" x="3" y="3" rx="2" />
+        <path d="M15 3v18" />
+        <path d="m10 15-3-3 3-3" />
+      </symbol>
+      <symbol id="PanelTopClose" viewBox="0 0 24 24">
+        <rect width="18" height="18" x="3" y="3" rx="2" />
+        <path d="M3 9h18" />
+        <path d="m9 16 3-3 3 3" />
+      </symbol>
+      <symbol id="CornerDownLeft" viewBox="0 0 24 24">
+        <polyline points="9 10 4 15 9 20" />
+        <path d="M20 4v7a4 4 0 0 1-4 4H4" />
+      </symbol>
+      <symbol id="RotateCcw" viewBox="0 0 24 24">
+        <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+        <path d="M3 3v5h5" />
+      </symbol>
+      <symbol id="CircleStop" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <rect x="9" y="9" width="6" height="6" rx="1" />
+      </symbol>
+      <symbol id="WandSparkles" viewBox="0 0 24 24">
+        <path
+          d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72"
+        />
+        <path d="m14 7 3 3" />
+        <path d="M5 6v4" />
+        <path d="M19 14v4" />
+        <path d="M10 2v2" />
+        <path d="M7 8H3" />
+        <path d="M21 16h-4" />
+        <path d="M11 3H9" />
+      </symbol>
+      <symbol id="Clipboard" viewBox="0 0 24 24">
+        <rect width="8" height="4" x="8" y="2" rx="1" ry="1" />
+        <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+      </symbol>
+      <symbol id="Copy" viewBox="0 0 24 24">
+        <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+        <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+      </symbol>
+      <symbol id="ScanText" viewBox="0 0 24 24">
+        <path d="M3 7V5a2 2 0 0 1 2-2h2" />
+        <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+        <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+        <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+        <path d="M7 8h8" />
+        <path d="M7 12h10" />
+        <path d="M7 16h6" />
+      </symbol>
+      <symbol id="CalendarDays" viewBox="0 0 24 24">
+        <path d="M8 2v4" />
+        <path d="M16 2v4" />
+        <rect width="18" height="18" x="3" y="4" rx="2" />
+        <path d="M3 10h18" />
+        <path d="M8 14h.01" />
+        <path d="M12 14h.01" />
+        <path d="M16 14h.01" />
+        <path d="M8 18h.01" />
+        <path d="M12 18h.01" />
+        <path d="M16 18h.01" />
+      </symbol>
+      <symbol id="Layers" viewBox="0 0 24 24">
+        <path
+          d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"
+        />
+        <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
+        <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />
+      </symbol>
+      <symbol id="CircleDot" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <circle cx="12" cy="12" r="1" />
+      </symbol>
+      <symbol id="MessageCircle" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /></symbol>
+      <symbol id="MoreHorizontal" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="1" />
+        <circle cx="19" cy="12" r="1" />
+        <circle cx="5" cy="12" r="1" />
+      </symbol>
+      <symbol id="BringToFront" viewBox="0 0 24 24">
+        <rect x="8" y="8" width="8" height="8" rx="2" />
+        <path d="M4 10a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2" />
+        <path d="M14 20a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2" />
+      </symbol>
+      <symbol id="ListFilter" viewBox="0 0 24 24">
+        <path d="M3 6h18" />
+        <path d="M7 12h10" />
+        <path d="M10 18h4" />
+      </symbol>
+      <symbol id="Headphones" viewBox="0 0 24 24">
+        <path
+          d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"
+        />
+      </symbol>
+      <symbol id="Inbox" viewBox="0 0 24 24">
+        <polyline points="22 12 16 12 14 15 10 15 8 12 2 12" />
+        <path
+          d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"
+        />
+      </symbol>
+      <symbol id="Clock3" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <polyline points="12 6 12 12 16.5 12" />
+      </symbol>
+      <symbol id="Zap" viewBox="0 0 24 24">
+        <path
+          d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"
+        />
+      </symbol>
+      <symbol id="Code2" viewBox="0 0 24 24">
+        <path d="m18 16 4-4-4-4" />
+        <path d="m6 8-4 4 4 4" />
+        <path d="m14.5 4-5 16" />
+      </symbol>
+      <symbol id="Compass" viewBox="0 0 24 24">
+        <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" />
+        <circle cx="12" cy="12" r="10" />
+      </symbol>
+      <symbol id="PackageOpen" viewBox="0 0 24 24">
+        <path d="M12 22v-9" />
+        <path
+          d="M15.17 2.21a1.67 1.67 0 0 1 1.63 0L21 4.57a1.93 1.93 0 0 1 0 3.36L8.82 14.79a1.655 1.655 0 0 1-1.64 0L3 12.43a1.93 1.93 0 0 1 0-3.36z"
+        />
+        <path
+          d="M20 13v3.87a2.06 2.06 0 0 1-1.11 1.83l-6 3.08a1.93 1.93 0 0 1-1.78 0l-6-3.08A2.06 2.06 0 0 1 4 16.87V13"
+        />
+        <path
+          d="M21 12.43a1.93 1.93 0 0 0 0-3.36L8.83 2.2a1.64 1.64 0 0 0-1.63 0L3 4.57a1.93 1.93 0 0 0 0 3.36l12.18 6.86a1.636 1.636 0 0 0 1.63 0z"
+        />
+      </symbol>
+      <symbol id="Box" viewBox="0 0 24 24">
+        <path
+          d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"
+        />
+        <path d="m3.3 7 8.7 5 8.7-5" />
+        <path d="M12 22V12" />
+      </symbol>
+      <symbol id="CheckCircle2" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <path d="m9 12 2 2 4-4" />
+      </symbol>
+      <symbol id="TriangleAlert" viewBox="0 0 24 24">
+        <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+        <path d="M12 9v4" />
+        <path d="M12 17h.01" />
+      </symbol>
+      <symbol id="Power" viewBox="0 0 24 24">
+        <path d="M12 2v10" />
+        <path d="M18.4 6.6a9 9 0 1 1-12.77.04" />
+      </symbol>
+      <symbol id="Move" viewBox="0 0 24 24">
+        <path d="M12 2v20" />
+        <path d="m15 19-3 3-3-3" />
+        <path d="m19 9 3 3-3 3" />
+        <path d="M2 12h20" />
+        <path d="m5 9-3 3 3 3" />
+        <path d="m9 5 3-3 3 3" />
+      </symbol>
+      <symbol id="MousePointer2" viewBox="0 0 24 24">
+        <path
+          d="M4.037 4.688a.495.495 0 0 1 .651-.651l16 6.5a.5.5 0 0 1-.063.947l-6.124 1.58a2 2 0 0 0-1.438 1.435l-1.579 6.126a.5.5 0 0 1-.947.063z"
+        />
+      </symbol>
+      <symbol id="Image" viewBox="0 0 24 24">
+        <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
+        <circle cx="9" cy="9" r="2" />
+        <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
+      </symbol>
+      <symbol id="Smartphone" viewBox="0 0 24 24">
+        <rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
+        <path d="M12 18h.01" />
+      </symbol>
+      <symbol id="FolderSync" viewBox="0 0 24 24">
+        <path
+          d="M9 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v.5"
+        />
+        <path d="M12 10v4h4" />
+        <path d="m12 14 1.535-1.605a5 5 0 0 1 8 1.5" />
+        <path d="M22 22v-4h-4" />
+        <path d="m22 18-1.535 1.605a5 5 0 0 1-8-1.5" />
+      </symbol>
+      <symbol id="Link2" viewBox="0 0 24 24">
+        <path d="M9 17H7A5 5 0 0 1 7 7h2" />
+        <path d="M15 7h2a5 5 0 1 1 0 10h-2" />
+        <line x1="8" x2="16" y1="12" y2="12" />
+      </symbol>
+      <symbol id="GripHorizontal" viewBox="0 0 24 24">
+        <circle cx="12" cy="9" r="1" />
+        <circle cx="19" cy="9" r="1" />
+        <circle cx="5" cy="9" r="1" />
+        <circle cx="12" cy="15" r="1" />
+        <circle cx="19" cy="15" r="1" />
+        <circle cx="5" cy="15" r="1" />
+      </symbol>
+      <symbol id="AlarmClock" viewBox="0 0 24 24">
+        <circle cx="12" cy="13" r="8" />
+        <path d="M12 9v4l2 2" />
+        <path d="M5 3 2 6" />
+        <path d="m22 6-3-3" />
+        <path d="M6.38 18.7 4 21" />
+        <path d="M17.64 18.67 20 21" />
+      </symbol>
+      <symbol id="ExternalLink" viewBox="0 0 24 24">
+        <path d="M15 3h6v6" />
+        <path d="M10 14 21 3" />
+        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+      </symbol>
+      <symbol id="Activity" viewBox="0 0 24 24">
+        <path
+          d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"
+        />
+      </symbol>
+      <symbol id="Sparkles" viewBox="0 0 24 24">
+        <path
+          d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"
+        />
+        <path d="M20 3v4" />
+        <path d="M22 5h-4" />
+        <path d="M4 17v2" />
+        <path d="M5 18H3" />
+      </symbol>
+      <symbol id="Pencil" viewBox="0 0 24 24">
+        <path
+          d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"
+        />
+        <path d="m15 5 4 4" />
+      </symbol>
+      <symbol id="TerminalSquare" viewBox="0 0 24 24">
+        <path d="m7 11 2-2-2-2" />
+        <path d="M11 13h4" />
+        <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
+      </symbol>
+      <symbol id="Square" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" /></symbol>
+      <symbol id="Split" viewBox="0 0 24 24">
+        <path d="M16 3h5v5" />
+        <path d="M8 3H3v5" />
+        <path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3" />
+        <path d="m15 9 6-6" />
+      </symbol>
+      <symbol id="SquareArrowOutUpRight" viewBox="0 0 24 24">
+        <path d="M21 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h6" />
+        <path d="m21 3-9 9" />
+        <path d="M15 3h6v6" />
+      </symbol>
+      <symbol id="ListTodo" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="6" height="6" rx="1" />
+        <path d="m3 17 2 2 4-4" />
+        <path d="M13 6h8" />
+        <path d="M13 12h8" />
+        <path d="M13 18h8" />
+      </symbol>
+      <symbol id="MapPin" viewBox="0 0 24 24">
+        <path
+          d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"
+        />
+        <circle cx="12" cy="10" r="3" />
+      </symbol>
+      <symbol id="BookOpen" viewBox="0 0 24 24">
+        <path d="M12 7v14" />
+        <path
+          d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"
+        />
+      </symbol>
+      <symbol id="Share2" viewBox="0 0 24 24">
+        <circle cx="18" cy="5" r="3" />
+        <circle cx="6" cy="12" r="3" />
+        <circle cx="18" cy="19" r="3" />
+        <line x1="8.59" x2="15.42" y1="13.51" y2="17.49" />
+        <line x1="15.41" x2="8.59" y1="6.51" y2="10.49" />
+      </symbol>
+      <symbol id="Route" viewBox="0 0 24 24">
+        <circle cx="6" cy="19" r="3" />
+        <path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15" />
+        <circle cx="18" cy="5" r="3" />
+      </symbol>
+      <symbol id="ShieldCheck" viewBox="0 0 24 24">
+        <path
+          d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"
+        />
+        <path d="m9 12 2 2 4-4" />
+      </symbol>
+      <symbol id="Volume2" viewBox="0 0 24 24">
+        <path
+          d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"
+        />
+        <path d="M16 9a5 5 0 0 1 0 6" />
+        <path d="M19.364 18.364a9 9 0 0 0 0-12.728" />
+      </symbol>
+      <symbol id="Coffee" viewBox="0 0 24 24">
+        <path d="M10 2v2" />
+        <path d="M14 2v2" />
+        <path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1" />
+        <path d="M6 2v2" />
+      </symbol>
+      <symbol id="List" viewBox="0 0 24 24">
+        <path d="M3 12h.01" />
+        <path d="M3 18h.01" />
+        <path d="M3 6h.01" />
+        <path d="M8 12h13" />
+        <path d="M8 18h13" />
+        <path d="M8 6h13" />
+      </symbol>
+      <symbol id="LayoutPanelTop" viewBox="0 0 24 24">
+        <rect width="18" height="7" x="3" y="3" rx="1" />
+        <rect width="7" height="7" x="3" y="14" rx="1" />
+        <rect width="7" height="7" x="14" y="14" rx="1" />
+      </symbol>
+      <symbol id="SlidersHorizontal" viewBox="0 0 24 24">
+        <line x1="21" x2="14" y1="4" y2="4" />
+        <line x1="10" x2="3" y1="4" y2="4" />
+        <line x1="21" x2="12" y1="12" y2="12" />
+        <line x1="8" x2="3" y1="12" y2="12" />
+        <line x1="21" x2="16" y1="20" y2="20" />
+        <line x1="12" x2="3" y1="20" y2="20" />
+        <line x1="14" x2="14" y1="2" y2="6" />
+        <line x1="8" x2="8" y1="10" y2="14" />
+        <line x1="16" x2="16" y1="18" y2="22" />
+      </symbol>
+      <symbol id="Radio" viewBox="0 0 24 24">
+        <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9" />
+        <path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5" />
+        <circle cx="12" cy="12" r="2" />
+        <path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5" />
+        <path d="M19.1 4.9C23 8.8 23 15.1 19.1 19" />
+      </symbol>
+      <symbol id="PanelLeft" viewBox="0 0 24 24">
+        <rect width="18" height="18" x="3" y="3" rx="2" />
+        <path d="M9 3v18" />
+      </symbol>
+      <symbol id="MousePointerClick" viewBox="0 0 24 24">
+        <path d="M14 4.1 12 6" />
+        <path d="m5.1 8-2.9-.8" />
+        <path d="m6 12-1.9 2" />
+        <path d="M7.2 2.2 8 5.1" />
+        <path
+          d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z"
+        />
+      </symbol>
+      <!-- Lucide Icons
+ISC License
+
+Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2022.
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+-->
+    </svg>
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <nav></nav>
+    <main></main>
+    <div id="floats"></div>
+    <div id="orb"></div>
+    <dialog></dialog>
+    <div id="toast" role="status"></div>
+    <script>
+      const $ = (q) => document.querySelector(q),
+        $$ = (q) => [...document.querySelectorAll(q)];
+      function I(n) {
+        return (
+          '<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#' +
+          n +
+          '"/></svg>'
+        );
+      }
+      const esc = (s) =>
+        String(s)
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;");
+      function btn(action, icon, label = "", cls = "", title = "") {
+        return (
+          '<button data-a="' +
+          action +
+          '" class="' +
+          cls +
+          '" ' +
+          (title ? 'title="' + title + '" aria-label="' + title + '"' : "") +
+          ">" +
+          (icon ? I(icon) : "") +
+          label +
+          "</button>"
+        );
+      }
+      const ico = (a, i, t) => btn(a, i, "", "ico", t),
+        pet = (s, head = false) =>
+          '<span class="pet" style="font-size:' + s + 'px"><i></i><b></b>' + (head ? "<em></em>" : "") + "</span>";
+
+      // Procedural alpine dusk, drawn entirely on this page.
+      function landscape(el, kind) {
+        const sky = kind === 0,
+          cover = kind === 2,
+          w = (el.width = sky ? 2200 : cover ? 360 : 1520),
+          h = (el.height = sky ? 1400 : cover ? 360 : 580),
+          c = el.getContext("2d");
+        let seed = 157;
+        const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647,
+          fill = (v) => (c.fillStyle = v),
+          rect = (...a) => c.fillRect(...a),
+          poly = (pts, v) => {
+            fill(v);
+            c.beginPath();
+            pts.forEach(([x, y]) => c.lineTo(x, y));
+            c.closePath();
+            c.fill();
+          },
+          circle = (x, y, r, v) => {
+            fill(v);
+            c.beginPath();
+            c.arc(x, y, r, 0, Math.PI * 2);
+            c.fill();
+          },
+          grad = (g, cs) => {
+            cs.forEach((v, j) => g.addColorStop(j / (cs.length - 1), v));
+            return g;
+          },
+          glow = (x, y, r, v) => {
+            fill(grad(c.createRadialGradient(x, y, 0, x, y, r), [v, v.slice(0, 7) + "00"]));
+            rect(0, 0, w, h);
+          };
+        fill(
+          grad(
+            c.createLinearGradient(0, 0, 0, h),
+            sky
+              ? ["#0b1529", "#203858", "#485577", "#202e50", "#101b2a"]
+              : cover
+                ? ["#272458", "#aa698e", "#ffbd93", "#452453"]
+                : life
+                  ? ["#214776", "#56a8b8", "#fbddab", "#193f5d"]
+                  : ["#163460", "#436ba5", "#ffa984", "#252e54"],
+          ),
+        );
+        rect(0, 0, w, h);
+        const sx = w * (cover ? 0.48 : 0.744),
+          sy = h * (cover ? 0.395 : 0.4);
+        if (sky) {
+          glow(350, 550, 880, "#226f8766");
+          glow(1810, 550, 790, "#645b9a66");
+          for (let j = 0; j < 150; j++) {
+            c.beginPath();
+            c.moveTo(-30, 390 - j * 2);
+            c.bezierCurveTo(700, 890 - j * 3, 1530, -270 + j * 2, 2330, 400 - j);
+            c.strokeStyle = "rgba(109,211,232," + 0.023 * Math.sin((j / 150) * Math.PI) + ")";
+            c.lineWidth = 4;
+            c.stroke();
+          }
+        } else {
+          glow(sx, sy, h * 0.85, life ? "#fff6b7cb" : "#ff926aba");
+          glow(sx, sy, h * 0.31, "#ffdb92cb");
+          c.save();
+          c.translate(sx, sy);
+          c.scale(cover ? 1 : w / h / (el.clientWidth / el.clientHeight), 1);
+          circle(0, 0, h * (cover ? 0.135 : 0.11), "#fff3c9");
+          c.restore();
+          for (let j = 0; j < 43; j++) {
+            let x = rand() * w,
+              y = rand() * h * 0.34 + h * 0.17,
+              r = rand() * w * 0.12;
+            poly(
+              [
+                [x - r, y],
+                [x, y - rand() * 6],
+                [x + r, y + 1],
+                [x + r * 0.3, y + 2],
+              ],
+              "#ffd6c044",
+            );
+          }
+        }
+        for (let j = 0; j < (sky ? 760 : 115); j++) {
+          let x = rand() * w,
+            y = rand() * h * (sky ? 0.92 : 0.36),
+            r = rand() ** 3 * 1.55 + 0.28;
+          c.globalAlpha = rand() * 0.7 + 0.2;
+          circle(x, y, r, "#ffffff");
+          if (j % 28 === 0) {
+            rect(x - 0.55, y - 5, 1, 10);
+            rect(x - 4, y - 0.5, 8, 1);
+          }
+        }
+        c.globalAlpha = 1;
+        function tree(x, y, t, col) {
+          fill(col);
+          rect(x - t * 0.015, y - t, t * 0.03, t);
+          for (let j = 1; j <= 7; j++) {
+            let a = t * (0.04 + j * 0.016),
+              b = y - t + j * t * 0.116;
+            poly(
+              [
+                [x, b - t * 0.27],
+                [x - a, b + t * 0.035],
+                [x - a * 0.43, b],
+                [x - a * 0.77, b + t * 0.08],
+                [x, b + t * 0.043],
+                [x + a, b + t * 0.08],
+                [x + a * 0.53, b],
+                [x + a * 0.84, b + t * 0.02],
+              ],
+              col,
+            );
+          }
+        }
+        let cols = sky
+          ? ["#384963", "#293e56", "#22354f", "#192a43", "#11213a", "#0b192e"]
+          : cover
+            ? ["#b76c85", "#a05a7d", "#7a4068", "#462f59", "#302244", "#1d183a"]
+            : life
+              ? ["#6299a2", "#518490", "#326879", "#204c5b", "#173b4d", "#10293b"]
+              : ["#a17187", "#845e7b", "#585278", "#373e61", "#202f4a", "#0f2039"];
+        for (let j = 0; j < 6; j++) {
+          let a = [],
+            freq = sky ? 2.5 : 3.2;
+          for (let x = 0; x <= w + 2; x += 2) {
+            let u = x / w,
+              y = sky
+                ? 0.64 + j * 0.079 - Math.abs(u - 0.54) ** 1.6 * 0.45
+                : 0.48 + j * 0.083 - 0.048 * Math.sin(u * 13 + j * 2) - Math.max(u - 0.78, 0) * (0.62 + j * 0.055);
+            for (let t = 1; t < 65; t *= 2)
+              y +=
+                (Math.sin(u * freq * t * 6.28 + j * 7 + t * 17) * 0.043) / t +
+                (Math.cos(u * freq * t * 8.4 + j * 2) * 0.025) / t;
+            a.push([x, y * h + rand() * 3]);
+          }
+          poly([...a, [w, h], [0, h]], cols[j]);
+          if (j >= 3) {
+            for (let k = 0; k < a.length; k += 1 + Math.floor(rand() * 4)) {
+              let [x, y] = a[k];
+              tree(x, y + 3, (rand() ** 3 * 0.072 + 0.013) * h * (j - 2) * 0.53, cols[j]);
+            }
+          }
+          if (j === 3 && !sky && !cover) {
+            let x = 1292,
+              y = a[x / 2][1],
+              ink = "#152841";
+            c.save();
+            c.translate(x, y);
+            fill(ink);
+            for (let d of [-1, 1]) {
+              poly(
+                [
+                  [d * 36, 12],
+                  [d * 24, -102],
+                  [d * 18, -102],
+                  [d * 28, 12],
+                ],
+                ink,
+              );
+              poly(
+                [
+                  [-d * 32, -5],
+                  [d * 24, -92],
+                  [d * 24, -82],
+                  [-d * 32, 4],
+                ],
+                ink,
+              );
+            }
+            rect(-48, -109, 96, 9);
+            rect(-31, -144, 62, 37);
+            fill("#ffd388");
+            for (let q = -26; q < 27; q += 14) rect(q, -139, 11, 21);
+            poly(
+              [
+                [-46, -143],
+                [4, -163],
+                [46, -143],
+              ],
+              ink,
+            );
+            fill(ink);
+            rect(-20, -187, 3, 39);
+            rect(8, -174, 2, 18);
+            rect(-46, -120, 92, 3);
+            for (let q = -46; q < 50; q += 11) rect(q, -119, 2, 10);
+            circle(-19, -187, 3, "#fff3a9");
+            c.restore();
+            for (let q = 0; q < 5; q++) {
+              let x = 864 + rand() * 123,
+                y = 121 + rand() * 68;
+              poly(
+                [
+                  [x - 13, y - 5],
+                  [x, y],
+                  [x + 10, y - 7],
+                  [x, y + 4],
+                ],
+                "#3a435d",
+              );
+            }
+          }
+        }
+        if (!sky && !cover) {
+          for (let k = 0; k < 17; k++) tree(w - 120 * rand(), h + 16, rand() * 214 + 40, "#0c2036");
+        }
+        const pixels = c.getImageData(0, 0, w, h);
+        for (let i = 0; i < pixels.data.length; i += 4) {
+          let v = (rand() - 0.5) * (sky ? 5 : 13);
+          for (let j = 0; j < 3; j++) pixels.data[i + j] += v;
+        }
+        c.putImageData(pixels, 0, 0);
+      }
+      let mode = "start",
+        life = 0,
+        view = "flow",
+        focus = "music",
+        popped = false,
+        shape = 0,
+        playing = true,
+        paused = false,
+        percent = 68,
+        track = 0,
+        rec = false,
+        panels = [],
+        pos = {},
+        ballXY = null,
+        n = 0,
+        selected = 0,
+        run = 0,
+        swapped = false,
+        timer,
+        hideTimer,
+        drag = null;
+      const data = [
+        {
+          name: "关卡资源验收",
+          desc: "Unity 与 Cocos · 核对两端资源，整理验收记录",
+          note: "核对气球起飞时的速度。\n检查连胜 3 次后的表现。\n真机通过后再更新验收单。",
+          items: ["Unity / Pet", "Cocos / Pet"],
+          file: "PetAssets.zip",
+          app: "VS Code",
+          target: "测试 Mac mini",
+          task: "比较两个目录",
+          quick: ["项目窗口", "Git 仓库", "批量校验", "语音输入"],
+          steps: ["比较两个资源目录", "校验文件清单", "生成验收草稿"],
+        },
+        {
+          name: "周末去山里",
+          desc: "周六 · 北山徒步，整理路线与随身物品",
+          note: "上午 8 点北门集合。\n带水、相机和轻便雨衣。\n回家前记得取照片。",
+          items: ["北山路线.pdf", "装备清单.md"],
+          file: "山间照片.zip",
+          app: "行程手册",
+          target: "家里的 Mac",
+          task: "整理出行清单",
+          quick: ["路线地图", "行程日历", "行李清单", "语音输入"],
+          steps: ["提取路线与集合点", "合并随身物品", "生成出行草稿"],
+        },
+      ];
+      const D = () => data[life],
+        songs = ["山谷来信", "凌晨的海", "暮色航线"],
+        features = {
+          music: ["Music2", "听歌"],
+          note: ["StickyNote", "便签"],
+          mic: ["Mic", "语音"],
+          transfer: ["Send", "传输"],
+          flow: ["Layers", "任务"],
+        },
+        modes = {
+          app: ["PanelsTopLeft", "App 管理"],
+          start: ["LayoutGrid", "开始屏幕"],
+          desk: ["PictureInPicture2", "悬浮桌面"],
+        },
+        names = {
+          ...features,
+          flow: ["Layers", "场景工作流"],
+          tray: ["Inbox", "接力盘"],
+          apps: ["Command", "应用与窗口"],
+          transfer: ["Laptop", "设备接力"],
+        };
+      function tip(t) {
+        $("#toast").textContent = t;
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(() => ($("#toast").textContent = ""), 2700);
+      }
+      function clock() {
+        let d = new Date();
+        if ($(".clock")) {
+          $(".clock").textContent = d.toTimeString().slice(0, 5);
+          $(".date").innerHTML =
+            d.getMonth() + 1 + " 月 " + d.getDate() + " 日<br>星期" + "日一二三四五六"[d.getDay()];
+        }
+      }
+      function header() {
+        $("nav").innerHTML =
+          '<div class="brand row">' +
+          pet(29) +
+          '<span>Happy Launcher</span></div><div class="tabs">' +
+          Object.entries(modes)
+            .map(([k, [i, t]]) => btn("mode:" + k, i, t, mode === k ? "sel" : ""))
+            .join("") +
+          '</div><div class="row">' +
+          btn("help", "CircleHelp", "<span>体验指南</span>", "guide") +
+          ico("reset", "RotateCcw", "重置原型") +
+          "</div>";
+      }
+      function popIcon(k) {
+        return ico("pop:" + k, "PictureInPicture2", "把" + features[k][1] + "悬浮到桌面");
+      }
+      function title(k, l) {
+        return '<div class="head"><h3 class="row">' + I(features[k][0]) + l + "</h3>" + popIcon(k) + "</div>";
+      }
+      function note() {
+        return (
+          '<textarea aria-label="随手记" spellcheck="false" data-note>' +
+          esc(D().note) +
+          '</textarea><div class="spread"><small>本次体验内共享</small>' +
+          btn("voice", "Mic", "口述追加", "pill") +
+          "</div>"
+        );
+      }
+      function quick() {
+        return (
+          '<div class="quick grow">' +
+          D()
+            .quick.map((t, j) =>
+              btn(
+                "quick:" + j,
+                "",
+                '<span class="tile" style="background:linear-gradient(145deg,' +
+                  ["#6edaff,#2065df", "#ff9f65,#ee544b", "#667998,#182a43", "#af9bff,#7a54dd"][j] +
+                  ')">' +
+                  I(
+                    (life
+                      ? ["MapPin", "CalendarDays", "ListTodo", "Mic"]
+                      : ["Code2", "GitBranch", "SquareTerminal", "Mic"])[j],
+                  ) +
+                  "</span>" +
+                  t,
+              ),
+            )
+            .join("") +
+          "</div>"
+        );
+      }
+      setInterval(() => {
+        if (paused || percent >= 100 || document.hidden) return;
+        percent++;
+        $$("[data-bar]").forEach((el) => (el.style.width = percent + "%"));
+        $$("[data-pct]").forEach((el) => {
+          el.textContent = percent + "%";
+          if (percent === 100) {
+            el.previousElementSibling.textContent = "已送达";
+          }
+        });
+        if (percent === 100)
+          $$("[data-a=pause]").forEach((b) => {
+            b.title = "重演";
+            b.setAttribute("aria-label", "重演");
+            b.innerHTML = I("RotateCcw");
+          });
+        if (focus === "transfer" && !drag && !rec) {
+          $(".orb").style.setProperty("--pct", percent + "%");
+          if (!popped) $(".petlabel").textContent = percent + "%";
+          else if ($(".flap b")) $(".flap b").innerHTML = I("Send") + D().target + " · " + percent + "%";
+        }
+      }, 2400);
+      function transfer() {
+        return (
+          '<div class="spread"><div class="row grow">' +
+          I("Laptop") +
+          '<div class="grow"><b class="cut" style="display:block">' +
+          D().target +
+          "</b><small>" +
+          D().file +
+          "</small></div></div>" +
+          ico(
+            "pause",
+            percent === 100 ? "RotateCcw" : paused ? "Play" : "Pause",
+            percent === 100 ? "重新演示" : paused ? "恢复" : "暂停",
+          ) +
+          '</div><div class="col" style="gap:7px"><div class="progress"><i data-bar style="width:' +
+          percent +
+          '%"></i></div><small class="spread"><span>' +
+          (percent === 100 ? "已送达" : paused ? "已暂停" : "局域网 · 24 MB/s") +
+          '</span><b class="mint" data-pct>' +
+          percent +
+          "%</b></small></div>"
+        );
+      }
+      function music() {
+        return (
+          '<div class="player row grow"><canvas class="cover" aria-label="山谷插画"></canvas><div class="grow"><h3>' +
+          songs[track] +
+          "</h3><small>" +
+          (playing ? "播放中" : "已暂停") +
+          ' · 静音演示</small><div class="controls">' +
+          ico("prev", "SkipBack", "上一首") +
+          btn("play", playing ? "Pause" : "Play", "", "ico mainbtn", playing ? "暂停" : "播放") +
+          ico("next", "SkipForward", "下一首") +
+          "</div></div></div>"
+        );
+      }
+      function tray() {
+        return (
+          '<div class="row grow wrap">' +
+          D()
+            .items.map((v, i) => btn("item:" + i, life || i > 1 ? "FileText" : "Folder", esc(v), "chip"))
+            .join("") +
+          btn("add", "Plus", "", "ico plus", "添加示例对象") +
+          "</div>"
+        );
+      }
+      function search() {
+        return (
+          '<div class="searchbox"><label class="find row">' +
+          I("Search") +
+          '<input aria-label="万能搜索" id="q" placeholder="搜索应用、文件、便签或指令…" autocomplete="off"><kbd>⌘ K</kbd></label><div id="results"></div></div>'
+        );
+      }
+      function start() {
+        return (
+          '<div class="top"><div class="row"><span class="clock"></span><span class="date"></span></div>' +
+          search() +
+          '<div class="tabs scene">' +
+          btn("life:0", "Box", "工作", life ? "" : "sel") +
+          btn("life:1", "Coffee", "生活", life ? "sel" : "") +
+          '</div></div><div class="grid"><article class="hero"><canvas></canvas><span class="tag">' +
+          I("Layers") +
+          "继续上次 · " +
+          (life ? "私人" : "研发") +
+          "</span><h1>" +
+          D().name +
+          "</h1><p>" +
+          D().desc +
+          '</p><div class="controls">' +
+          btn("preview", "Play", run === 3 ? "查看草稿" : D().task, "primary") +
+          btn("view:flow", "SlidersHorizontal", "查看工作流", "pill") +
+          '</div></article><article class="note">' +
+          title("note", "随手记") +
+          note() +
+          '</article><article><div class="head"><h3 class="row">' +
+          I("Zap") +
+          "快速启动</h3>" +
+          ico("view:apps", "ArrowUpRight", "应用与窗口") +
+          "</div>" +
+          quick() +
+          '</article><article class="device">' +
+          title("transfer", "设备接力") +
+          transfer() +
+          '</article><article class="music">' +
+          title("music", "正在听") +
+          music() +
+          '</article></div><div class="tray"><b class="row">' +
+          I("Inbox") +
+          '接力盘</b><span class="line"></span>' +
+          tray() +
+          btn("preview", "", D().task + I("ArrowRight"), "go") +
+          '</div><div class="hint">⌘ K　万能搜索<span>·</span>点击卡片右上角可悬浮<span>·</span>拖动小乐换位置，点击展开</div>'
+        );
+      }
+      function wave() {
+        return (
+          '<div class="wave">' +
+          Array.from(
+            { length: 32 },
+            (_, j) =>
+              '<i style="height:' +
+              (7 + Math.abs(Math.sin(j * 7.8)) * 28) +
+              "px;animation-delay:-" +
+              j * 0.137 +
+              's"></i>',
+          ).join("") +
+          "</div>"
+        );
+      }
+      function mic() {
+        return (
+          '<div class="col">' +
+          (rec
+            ? wave() + "<p>模拟口述中 · " + (life ? "回程前检查相机电量。" : "补一份低端机录屏。") + "</p>"
+            : '<p class="muted">模拟口述一条提醒，追加到当前便签。</p>') +
+          '<div class="controls">' +
+          btn(
+            "speak",
+            rec ? "CircleStop" : "Mic",
+            rec ? "结束并追加" : "模拟录音",
+            rec ? "pill record" : "primary",
+          ) +
+          (rec ? btn("discard", "X", "取消", "pill") : "") +
+          "</div></div>"
+        );
+      }
+      function flow(full) {
+        return (
+          '<div class="col">' +
+          (full
+            ? '<div class="spread"><h2>' + D().name + "</h2><small>本机 · 手动触发</small></div>" + tray()
+            : "") +
+          "<div>" +
+          D()
+            .steps.map(
+              (s, j) =>
+                '<div class="step"><div class="tile">' +
+                I(["Columns2", "ListFilter", "FileText"][j]) +
+                '</div><div class="grow"><b>' +
+                s +
+                "</b><br><small>" +
+                (life
+                  ? ["路线 PDF · 只读", "按物品名去重", "预览后再存入便签"]
+                  : [D().items.slice(0, 2).join(" ↔ "), "跳过 .meta · 对比内容摘要", "保留来源和待确认项"])[j] +
+                "</small></div>" +
+                (j < run
+                  ? '<span class="mint">' + I("CheckCircle2") + "</span>"
+                  : "<small>0" + (j + 1) + "</small>") +
+                "</div>",
+            )
+            .join("") +
+          '</div><div class="controls">' +
+          btn("preview", run === 3 ? "FileText" : "Play", run === 3 ? "查看草稿" : "预览并运行", "primary") +
+          (run ? btn("clear", "", "重来", "pill") : "") +
+          "</div></div>"
+        );
+      }
+      function panel(k, full = false) {
+        switch (k) {
+          case "music":
+            return music();
+          case "mic":
+            return mic();
+          case "note":
+            return note();
+          case "transfer":
+            return transfer();
+          case "flow":
+            return flow(full);
+          case "tray":
+            return (
+              "<p>暂存从不同窗口收集的材料。点材料查看它能做什么。</p>" +
+              tray() +
+              btn("preview", "Columns2", D().task, "primary")
+            );
+          case "apps":
+            return quick() + btn("resume", "PanelsTopLeft", "返回 " + D().app + " 窗口", "pill");
+        }
+      }
+      function app() {
+        return (
+          '<div class="app"><div class="side"><small class="desktopOnly" style="padding:4px 10px 15px">我的空间　/　' +
+          (life ? "生活" : "工作") +
+          "</small>" +
+          ["flow", "apps", "tray", "note", "mic", "music", "transfer"]
+            .map((k) => btn("view:" + k, ...names[k], view === k ? "sel" : ""))
+            .join("") +
+          '</div><div class="body col"><div class="spread"><h1>' +
+          names[view][1] +
+          '</h1><div class="row">' +
+          btn("mode:start", "LayoutGrid", "回到开始", "pill") +
+          (features[view] ? popIcon(view) : "") +
+          '</div></div><div class="block col">' +
+          panel(view, true) +
+          '</div><div class="row muted">' +
+          I("ShieldCheck") +
+          "<small>概念演示 · 示例数据仅在当前页面有效，所有外部操作均为模拟。</small></div></div></div>"
+        );
+      }
+      function desk() {
+        return (
+          '<div class="desk"><div class="mock"><div class="bar"><i class="sema"></i><small>' +
+          D().app +
+          "　 /　" +
+          (life ? "周末行程.md" : "PetStreakRule.lua") +
+          "　 ·　示例窗口</small></div><pre>" +
+          (life
+            ? "<b># 周六 · 北山步道</b>\n\n08:00   北门集合\n09:30   山腰观景台\n11:15   沿溪谷下山\n\n<i>记得带上相机。</i>"
+            : '<span class="muted">-- Game / Pet / PetStreakRule.lua</span>\n\n<b>local</b> PetStreakRule = {}\n\n<b>function</b> PetStreakRule:preview(streak)\n    <b>local</b> speed = self:getSpeed(streak)\n    self:play(<i>"balloon"</i>, speed)\n<b>end</b>\n\n<b>return</b> PetStreakRule') +
+          '</pre></div><div class="desktools glass">' +
+          Object.entries(features)
+            .map(([k, [i, t]]) => btn("toggle:" + k, i, t, panels.includes(k) ? "sel" : ""))
+            .join("") +
+          btn("fold", "Minimize2", "收成球") +
+          "</div></div>"
+        );
+      }
+
+      function showPanels() {
+        $("#floats").innerHTML =
+          mode === "desk"
+            ? panels
+                .map(
+                  (k, j) =>
+                    '<div data-win="' +
+                    k +
+                    '" class="float ' +
+                    (k === "note" ? "note2" : k) +
+                    '" style="z-index:' +
+                    (11 + j) +
+                    ";" +
+                    (pos[k]
+                      ? "left:" + pos[k][0] + "px;top:" + pos[k][1] + "px;"
+                      : "right:" + (innerWidth > 850 ? 16 + j * 14 : 6 + j * 3) + "%;top:" + (20 + j * 15) + "%") +
+                    '"><div class="head"><b class="row">' +
+                    I("GripHorizontal") +
+                    features[k][1] +
+                    '</b><div class="row">' +
+                    ico("view:" + k, "Maximize2", "在管理中打开") +
+                    ico("toggle:" + k, "Minimize2", "收成球") +
+                    '</div></div><div class="col">' +
+                    panel(k) +
+                    "</div></div>",
+                )
+                .join("")
+            : "";
+        $$(".float").forEach((el) => clampWin(el));
+      }
+      function clampWin(el) {
+        let b = el.getBoundingClientRect();
+        el.style.left = Math.max(0, Math.min(innerWidth - b.width, b.x)) + "px";
+        el.style.top = Math.max(0, Math.min(innerHeight - b.height, b.y)) + "px";
+        el.style.right = "auto";
+      }
+      function showOrb() {
+        const f = rec ? "mic" : focus,
+          r = rec ? "#ff9881" : f === "note" ? "#ffe59e" : "#8af2db",
+          pct = f === "transfer" ? percent : f === "flow" ? run * 33.333 : rec ? 100 : 72;
+        $("#orb").innerHTML =
+          '<div class="orb" style="--ring:' +
+          r +
+          ";--pct:" +
+          pct +
+          "%;" +
+          (ballXY ? "left:" + ballXY[0] + "px;top:" + ballXY[1] + "px;right:auto" : mode === "desk" && innerWidth>940 ? "top:max(59%,calc(20% + 344px))" : "") +
+          '"><button class="ball" data-a="orb" aria-label="展开或收起小乐" aria-expanded="' +
+          popped +
+          '">' +
+          pet(innerWidth <= 940 ? 39 : 51, f === "music") +
+          '<span class="badge">' +
+          I(features[f][0]) +
+          '</span></button><span class="petlabel">' +
+          (rec ? "录音中" : f === "transfer" ? percent + "%" : popped ? "收起" : "小乐") +
+          "</span></div>";
+        const el = $(".orb");
+        clampWin(el);
+        if (!popped) return;
+        const b = el.getBoundingClientRect(),
+          left = b.x + b.width / 2 < innerWidth / 2,
+          fan = shape === 0 && innerWidth > 700 && Math.max(b.x, innerWidth - b.right) > 450;
+        const kv = Object.entries(features),
+          a = fan
+            ? '<div class="radial">' +
+              kv
+                .map(([k, [i, t]], j) => {
+                  let rad = (j - 2) * 0.7;
+                  return (
+                    '<button data-a="choose:' +
+                    k +
+                    '" class="sat ' +
+                    (f === k ? "on" : "") +
+                    '" style="left:' +
+                    ((left ? 1 : -1) * Math.cos(rad) * 94 - 27) +
+                    "px;top:" +
+                    (Math.sin(rad) * 94 - 27) +
+                    'px">' +
+                    I(i) +
+                    t +
+                    "</button>"
+                  );
+                })
+                .join("") +
+              "</div>"
+            : "";
+        const act = {
+          music:
+            btn("prev", "SkipBack", "", "", "上一首") +
+            btn("play", playing ? "Pause" : "Play", playing ? "暂停" : "播放", "pill") +
+            btn("next", "SkipForward", "", "", "下一首"),
+          note: btn("pop:note", "Pencil", "续写", "pill") + btn("voice", "Mic", "口述", "pill"),
+          mic:
+            btn(
+              "speak",
+              rec ? "CircleStop" : "Mic",
+              rec ? "结束并追加" : "模拟录音",
+              rec ? "pill record" : "pill",
+            ) + (rec ? btn("discard", "X", "取消") : ""),
+          transfer: btn(
+            "pause",
+            percent === 100 ? "RotateCcw" : paused ? "Play" : "Pause",
+            percent === 100 ? "重演" : paused ? "恢复" : "暂停",
+            "pill",
+          ),
+          flow: btn("preview", "Play", run === 3 ? "看草稿" : "预览", "pill"),
+        };
+        const label = {
+          music: songs[track],
+          note: "随手记",
+          mic: rec ? "模拟录音中" : "语音速记",
+          transfer: D().target + " · " + percent + "%",
+          flow: D().name,
+        };
+        el.insertAdjacentHTML(
+          "beforeend",
+          a +
+            '<div class="flap ' +
+            (left ? "atleft" : "") +
+            '">' +
+            (!fan
+              ? '<div class="quick">' +
+                kv.map(([k, [i, t]]) => btn("choose:" + k, i, t, k === f ? "sel" : "")).join("") +
+                "</div><hr>"
+              : "") +
+            '<div class="spread"><b class="row">' +
+            I(features[f][0]) +
+            label[f] +
+            "</b>" +
+            ico("orb", "X", "收起") +
+            '</div><div class="spread"><div class="row" style="gap:2px">' +
+            act[f] +
+            "</div>" +
+            popIcon(f) +
+            '</div><hr><div class="spread">' +
+            (innerWidth > 700 && Math.max(b.x, innerWidth - b.right) > 450
+              ? btn("shape", fan ? "List" : "CircleDot", fan ? "切换横条" : "切换扇形")
+              : "") +
+            btn("view:" + f, "ArrowUpRight", "完整管理") +
+            "</div></div>",
+        );
+        if (innerWidth > 700) {
+          const flap = $(".flap"),
+            extra = fan ? 148 : 12;
+          flap.style[left ? "left" : "right"] = "calc(100% + " + extra + "px)";
+          let fb = flap.getBoundingClientRect();
+          flap.style.top = -56 + Math.max(0, 8 - fb.top) - Math.max(0, fb.bottom - innerHeight + 8) + "px";
+          if (fan) {
+            let cy = Math.max(127, Math.min(innerHeight - 127, b.top + 37));
+            $(".radial").style.top = cy - b.top + "px";
+          }
+        }
+      }
+      function render() {
+        header();
+        $("main").innerHTML = mode === "start" ? start() : mode === "app" ? app() : desk();
+        showPanels();
+        showOrb();
+        clock();
+        if ($(".hero canvas")) landscape($(".hero canvas"), 1);
+        $$(".cover").forEach((c) => landscape(c, 2));
+      }
+      const dialog = $("dialog");
+      function modal(title, content) {
+        dialog.innerHTML =
+          '<div class="head"><h2>' +
+          title +
+          "</h2>" +
+          ico("close", "X", "关闭") +
+          '</div><div class="col">' +
+          content +
+          "</div>";
+        dialog.showModal();
+      }
+      function preview() {
+        popped = false;
+        showOrb();
+        if (run === 3)
+          return modal(
+            "检查草稿",
+            '<div class="block">' +
+              esc(report()).replaceAll("\n", "<br>") +
+              "</div><p>仅追加到本次体验的便签，不会发送到其他应用。</p>" +
+              btn("save", "StickyNote", "追加到悬浮便签", "primary"),
+          );
+        modal(
+          D().task,
+          '<p>将处理前两个材料，原件保持不变。这里只演示流程，实际不会读写文件。</p><div class="block col">' +
+            D()
+              .items.slice(0, 2)
+              .map(
+                (v, j) =>
+                  '<div class="row">' +
+                  I(life ? "FileText" : "Folder") +
+                  (j ? "B" : "A") +
+                  "　" +
+                  esc(v) +
+                  "</div>",
+              )
+              .join("") +
+            "</div>" +
+            (!life ? btn("swap", "RefreshCw", "交换左右目录", "pill") : "") +
+            "<small>" +
+            D().steps.join(" → ") +
+            "</small>" +
+            btn("run", "Play", "运行示例 · 3 步", "primary"),
+        );
+      }
+      function report() {
+        return life
+          ? "北山徒步 · 周六 08:00 北门集合\n装备　水、相机、雨衣\n待确认　回程时间"
+          : "关卡资源验收 · 示例结果\n" +
+              D().items.slice(0, 2).join(" ↔ ") +
+              "\n共 128 项，126 项一致，2 项内容不同。\n待确认　balloon.atlas、balloon.png";
+      }
+      function actions() {
+        return [
+          ["view:apps", "Command", "搜索应用与窗口", "打开", "app 启动 浏览器"],
+          ["resume", "Code2", "返回 " + D().app, "窗口", "vscode 工程 项目"],
+          ["preview", "Columns2", D().task, "工作流", "比对 比较 文件 目录 diff 校验"],
+          ["pop:note", "StickyNote", "随手记 · 便签", "悬浮编辑", D().note],
+          ["voice", "Mic", "语音追加到便签", "模拟录音", "听写"],
+          ["pop:transfer", "Laptop", D().target, "传输", D().file],
+          ["pop:music", "Music2", songs[track], "听歌", "音乐 music"],
+          ["view:tray", "Inbox", "接力盘", "管理", D().items.join(" ")],
+          ["life:" + (1 - life), "Layers", "切到" + (life ? "工作" : "生活") + "空间", "场景", "切换"],
+          ["quick:2", "SquareTerminal", D().quick[2], "预览", "命令 批处理"],
+        ];
+      }
+      let results = [];
+      function query() {
+        let q = $("#q").value.toLowerCase().trim().split(/\s+/);
+        results = actions()
+          .filter((v) => q.every((k) => v.join(" ").toLowerCase().includes(k)))
+          .slice(0, 6);
+        selected = Math.max(0, Math.min(results.length - 1, selected));
+        $("#results").innerHTML =
+          '<div class="popover">' +
+          (results
+            .map(([a, i, t, m], j) =>
+              btn(a, i, esc(t) + "<small>" + m + "</small>", "result " + (j === selected ? "active" : "")),
+            )
+            .join("") || '<p style="padding:15px">未找到示例，可试试「便签」或「传输」。</p>') +
+          "</div>";
+      }
+      function openWin(k) {
+        mode = "desk";
+        popped = false;
+        focus = k;
+        panels = [...panels.filter((v) => v !== k), k].slice(-3);
+        if (innerWidth < 700) panels = [k];
+      }
+      function act(a) {
+        let [cmd, k] = a.split(":");
+        clearTimeout(hideTimer);
+        $("#toast").textContent = "";
+        if (dialog.open) dialog.close();
+        if (cmd === "close") return;
+        if (cmd === "orb") {
+          if ($("#results")) $("#results").innerHTML = "";
+          popped = !popped;
+          showOrb();
+          return;
+        }
+        if (cmd === "choose") {
+          if (rec && k !== "mic") {
+            tip("先完成或取消模拟录音");
+            return;
+          }
+          focus = k;
+          showOrb();
+          return;
+        }
+        if (cmd === "shape") {
+          shape = 1 - shape;
+          showOrb();
+          return;
+        }
+        if (!["play", "pause", "prev", "next", "speak", "discard"].includes(cmd)) popped = false;
+        switch (cmd) {
+          case "reset":
+            location.reload();
+            return;
+          case "help":
+            return modal(
+              "试一圈 Happy Launcher",
+              "<p>这是一份可点击的概念原型。所有数据都是示例，刷新即重置。不会调用系统、麦克风、网络或真实播放器。</p>" +
+                [
+                  ["mode:start", "LayoutGrid", "开始屏幕", "切换工作与生活"],
+                  ["preview", "Columns2", "试跑工作流", "生成草稿 → 悬浮便签"],
+                  ["demo", "CircleDot", "点开小乐", "扇形与横条控制"],
+                  ["pop:note", "StickyNote", "把便签带到桌面", "拖动标题栏"],
+                  ["view:flow", "PanelsTopLeft", "打开管理", "查看步骤"],
+                ]
+                  .map(([ac, i, t, s]) => btn(ac, i, t + "<small>" + s + "</small>", "result"))
+                  .join("") +
+                "<small>⌘ K 搜索 · Esc 逐层收起 · 点击右上角重置</small>",
+            );
+          case "life":
+            if (life !== +k) {
+              if (rec) {
+                tip("请先完成口述或取消录音，再切换空间");
+                return;
+              }
+              life = +k;
+              run = 0;
+              panels = [];
+              percent = 68;
+              paused = false;
+              rec = false;
+              focus = "music";
+            }
+            mode = "start";
+            break;
+          case "mode":
+            mode = k;
+            if (k === "desk" && !panels.length) {
+              if (innerWidth > 940) {
+                panels = [focus === "music" ? "note" : focus];
+                popped = true;
+              } else openWin(focus);
+            }
+            break;
+          case "view":
+            mode = "app";
+            view = k;
+            break;
+          case "demo":
+            mode = "desk";
+            panels = [];
+            popped = true;
+            shape = 0;
+            break;
+          case "pop":
+            openWin(k);
+            break;
+          case "resume":
+            mode = "desk";
+            panels = [];
+            tip("已回到示例窗口，点击小乐展开控制");
+            break;
+          case "toggle":
+            if (panels.includes(k)) {
+              panels = panels.filter((v) => v !== k);
+              focus = k;
+            } else openWin(k);
+            break;
+          case "fold":
+            panels = [];
+            tip("已收成小乐 · 点击球恢复控制");
+            break;
+          case "play":
+            playing = !playing;
+            break;
+          case "next":
+          case "prev":
+            track = (track + (cmd === "next" ? 1 : 2)) % 3;
+            playing = true;
+            break;
+          case "pause":
+            if (percent === 100) {
+              percent = 0;
+              paused = false;
+            } else paused = !paused;
+            tip(paused ? "模拟传输已暂停" : "模拟传输继续");
+            break;
+          case "speak":
+            if (rec) {
+              D().note += "\n" + (life ? "回程前检查相机电量。" : "补一份低端机录屏。");
+              rec = false;
+              panels = panels.filter((v) => v !== "mic");
+              openWin("note");
+              tip("模拟转写已追加到便签");
+            } else {
+              focus = "mic";
+              rec = true;
+            }
+            break;
+          case "discard":
+            rec = false;
+            tip("已丢弃模拟口述");
+            break;
+          case "voice":
+            openWin("mic");
+            rec = true;
+            break;
+          case "quick":
+            if (k === "3") {
+              openWin("mic");
+              break;
+            }
+            if (k === "0") return act("resume");
+            if (k === "2") return preview();
+            return modal(
+              D().quick[1],
+              '<div class="block">' +
+                (life
+                  ? "周六 08:00　北门集合<br>周六 11:15　沿溪谷下山"
+                  : "feature / pet · 2 个变更<br>balloon.atlas<br>balloon.png") +
+                "</div>" +
+                btn("preview", "ArrowRight", D().task, "primary"),
+            );
+          case "preview":
+            return preview();
+          case "swap":
+            [D().items[0], D().items[1]] = [D().items[1], D().items[0]];
+            render();
+            return preview();
+          case "clear":
+            run = 0;
+            break;
+          case "run":
+            run = 3;
+            focus = "flow";
+            render();
+            return preview();
+          case "save":
+            D().note += "\n\n" + report();
+            openWin("note");
+            render();
+            $$("[data-note]").forEach((el) => (el.scrollTop = el.scrollHeight));
+            tip("草稿已追加，回到开始屏幕仍可续写");
+            return;
+          case "add":
+            return modal(
+              "添加到接力盘",
+              "<p>选择一份示例材料。前两项作为工作流的输入，其余可单独记入便签。</p>" +
+                ["验收截图.png", "补充说明.md", "链接 · 项目文档"]
+                  .map((t, j) => btn("insert:" + j, "Plus", t, "result"))
+                  .join(""),
+            );
+          case "insert": {
+            let t = ["验收截图.png", "补充说明.md", "链接 · 项目文档"][+k];
+            if (!D().items.includes(t)) D().items.push(t);
+            else tip("材料已在盘中");
+            break;
+          }
+          case "item":
+            return modal(
+              esc(D().items[k]),
+              btn("append:" + k, "StickyNote", "把名称记入便签", "pill") +
+                (+k < 2
+                  ? btn("preview", "Columns2", D().task, "primary")
+                  : btn("remove:" + k, "X", "移出接力盘", "pill")),
+            );
+          case "append":
+            D().note += "\n" + D().items[k];
+            openWin("note");
+            break;
+          case "remove":
+            D().items.splice(+k, 1);
+            break;
+        }
+        render();
+      }
+      let suppress = false;
+      document.addEventListener("click", (e) => {
+        if (suppress) {
+          suppress = false;
+          return;
+        }
+        let b = e.target.closest("[data-a]");
+        if (b) {
+          let key = b.dataset.a;
+          act(key);
+          if (e.detail === 0 && !dialog.open)
+            document.querySelector('[data-a="' + key + '"]')?.focus({ preventScroll: true });
+          return;
+        }
+        if (!e.target.closest(".searchbox") && $("#results")) $("#results").innerHTML = "";
+        if (!e.target.closest(".orb") && popped) {
+          popped = false;
+          showOrb();
+        }
+        if (e.target === dialog) dialog.close();
+      });
+      document.addEventListener("focusin", (e) => {
+        if (e.target.id === "q") {
+          popped = false;
+          showOrb();
+          query();
+        } else if (!e.target.closest(".searchbox") && $("#results")) $("#results").innerHTML = "";
+      });
+      document.addEventListener("input", (e) => {
+        if (e.target.hasAttribute("data-note")) D().note = e.target.value;
+        if (e.target.id === "q") {
+          selected = 0;
+          query();
+        }
+      });
+      document.addEventListener("keydown", (e) => {
+        if (dialog.open || e.isComposing) return;
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+          e.preventDefault();
+          act("mode:start");
+          $("#q").focus();
+          return;
+        }
+        if (e.key === "Escape") {
+          if ($(".popover")) {
+            $("#results").innerHTML = "";
+            $("#q").blur();
+          } else if (popped) {
+            popped = false;
+            showOrb();
+          } else if (mode === "desk" && panels.length) act("fold");
+          else act(mode === "start" ? "resume" : "mode:start");
+          return;
+        }
+        if (e.target.id === "q" && ["ArrowUp", "ArrowDown", "Enter"].includes(e.key)) {
+          e.preventDefault();
+          if (e.key === "Enter") {
+            if (results[selected]) act(results[selected][0]);
+          } else {
+            selected += e.key === "ArrowUp" ? -1 : 1;
+            query();
+          }
+        }
+      });
+      document.addEventListener("pointerdown", (e) => {
+        let o = e.target.closest(".ball"),
+          win = e.target.closest(".float>.head");
+        if (!o && (!win || e.target.closest("button"))) return;
+        let el = o ? $(".orb") : win.parentElement,
+          b = el.getBoundingClientRect();
+        drag = { el, x: e.clientX, y: e.clientY, b, orb: !!o };
+        if (!o) {
+          $$(".float").forEach((v) => (v.style.zIndex = 11));
+          el.style.zIndex = 15;
+        }
+        e.target.setPointerCapture(e.pointerId);
+      });
+      document.addEventListener("pointermove", (e) => {
+        if (!drag) return;
+        let { el, x, y, b, orb } = drag,
+          dx = e.clientX - x,
+          dy = e.clientY - y;
+        if (Math.hypot(dx, dy) < 5 && !drag.moved) return;
+        drag.moved = true;
+        let px = Math.max(0, Math.min(innerWidth - b.width, b.x + dx)),
+          py = Math.max(0, Math.min(innerHeight - b.height, b.y + dy));
+        el.style.left = px + "px";
+        el.style.top = py + "px";
+        if (orb) ballXY = [px, py];
+        else pos[el.dataset.win] = [px, py];
+      });
+      function endDrag() {
+        if (drag?.moved) {
+          suppress = true;
+          setTimeout(() => (suppress = false), 50);
+          if (drag.orb) {
+            popped = false;
+            showOrb();
+          }
+        }
+        drag = null;
+      }
+      document.addEventListener("pointerup", endDrag);
+      document.addEventListener("pointercancel", endDrag);
+      window.addEventListener("resize", () => {
+        if ($(".hero canvas")) landscape($(".hero canvas"), 1);
+        showOrb();
+        $$(".float").forEach(clampWin);
+      });
+      landscape($("#sky"), 0);
+      render();
+      setInterval(clock, 10000);
+    </script>
+  </body>
+</html>
